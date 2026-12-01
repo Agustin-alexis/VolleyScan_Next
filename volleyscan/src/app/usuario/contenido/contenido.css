@@ -1,3 +1,25 @@
+/* ── Layout contenedor principal ── */
+.main-content {
+  flex: 1;
+  padding: 32px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  overflow-y: auto;
+}
+
+.page-header {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+}
+
+.page-header__title {
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #fff;
+}
+
 /* ── Panel ── */
 .content-panel {
   background: var(--bg-card);

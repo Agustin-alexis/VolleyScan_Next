@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { cerrarSesion, getUsuario } from '@/lib/api';
+import { cerrarSesionCompleta, getUsuario, urlFoto } from '@/lib/api';
 import { useApi } from '@/lib/UseApi';
 import './SidebarUsuario.css';
 import Image from 'next/image';
@@ -44,7 +44,6 @@ const nav = [
         group: 'Analisis', items: [
             { to: '/usuario/progreso', icon: FaChartLine, label: 'Progreso' },
             { to: '/usuario/analisis', icon: FaCamera, label: 'Analisis IA' },
-            { to: '/usuario/histtrial', icon: FaCamera, label: 'Historial de IA' },
             { to: '/usuario/notificaciones', icon: FaBell, label: 'Notificaciones', },
         ]
     },
@@ -74,7 +73,10 @@ export default function SidebarUsuario() {
 
     // Carga los datos del deportista logueado
     useEffect(() => {
-        setUsuario(getUsuario());
+        const cargar = () => setUsuario(getUsuario());
+        cargar();
+        window.addEventListener('usuario:cambio', cargar);
+        return () => window.removeEventListener('usuario:cambio', cargar);
     }, []);
 
     // Cierra el menú al cambiar de página
@@ -83,8 +85,8 @@ export default function SidebarUsuario() {
     }, [pathname]);
 
     // Función para cerrar sesión y mandar al login
-    function handleLogout() {
-        cerrarSesion();
+    async function handleLogout() {
+        await cerrarSesionCompleta();
         router.replace('/login');
     }
 
@@ -159,7 +161,10 @@ export default function SidebarUsuario() {
                 </nav>
 
                 <div className="sb-footer">
-                    <div className="sb-avatar">{iniciales}</div>
+                    <div className="sb-avatar">{usuario?.foto_url
+                        ? <img src={urlFoto(usuario.foto_url)} alt=""
+                            style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }} />
+                        : iniciales}</div>
                     <div className="sb-foot-info">
                         <div className="sb-foot-name">{nombreCompleto}</div>
                         <div className="sb-foot-role">{usuario?.rol || 'atleta'}</div>

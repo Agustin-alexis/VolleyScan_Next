@@ -1,7 +1,8 @@
 const API = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000/api";
 
 export function getToken() {
-    return typeof window === "undefined" ? null : localStorage.getItem("vs_token");
+    if (typeof window === "undefined") return null;
+    return localStorage.getItem("vs_token") || sessionStorage.getItem("vs_token");
 }
 
 export function getUsuario() {
@@ -14,15 +15,19 @@ export function getUsuario() {
 }
 
 export function guardarSesion({ access, usuario }) {
-    localStorage.setItem("vs_token", access);
-    localStorage.setItem("vs_usuario", JSON.stringify(usuario));
+    if (typeof window === "undefined") return;
+    if (access) localStorage.setItem("vs_token", access);
+    if (usuario) localStorage.setItem("vs_usuario", JSON.stringify(usuario));
+    window.dispatchEvent(new Event("usuario:cambio"));
 }
 
 export function cerrarSesion() {
+    if (typeof window === "undefined") return;
     localStorage.removeItem("vs_token");
+    sessionStorage.removeItem("vs_token");
     localStorage.removeItem("vs_usuario");
+    window.dispatchEvent(new Event("usuario:cambio"));
 }
-
 export class ApiError extends Error {
     constructor(status, data) {
         super(data?.detail ?? "Error en la solicitud");
@@ -45,7 +50,6 @@ export async function api(ruta, { method = "GET", body, params } = {}) {
             ...(body && !esForm ? { "Content-Type": "application/json" } : {}),
             ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
-        // 👇 AQUÍ ESTABA EL DETALLE: si es FormData, se envía tal cual
         body: body ? (esForm ? body : JSON.stringify(body)) : undefined,
     });
 
@@ -53,7 +57,6 @@ export async function api(ruta, { method = "GET", body, params } = {}) {
     const data = await res.json().catch(() => null);
 
     if (res.status === 401 && token) {
-        // token vencido o inválido
         cerrarSesion();
         if (typeof window !== "undefined" && window.location.pathname !== "/login") {
             window.location.href = "/login";
@@ -65,14 +68,13 @@ export async function api(ruta, { method = "GET", body, params } = {}) {
 
 const ORIGEN = new URL(API).origin;
 
-// La base guarda "/media/fotos/x.jpg"; hay que apuntarla al backend, no al front
 export function urlFoto(ruta) {
     if (!ruta) return null;
     return /^https?:\/\//.test(ruta) ? ruta : `${ORIGEN}${ruta}`;
 }
 
-// Actualiza el usuario guardado al iniciar sesión y avisa al Sidebar
 export function actualizarUsuario(parcial) {
+
     if (!parcial || typeof window === "undefined") return;
     const actual = getUsuario() ?? {};
     localStorage.setItem("vs_usuario", JSON.stringify({ ...actual, ...parcial }));

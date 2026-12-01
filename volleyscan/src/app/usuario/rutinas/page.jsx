@@ -56,11 +56,15 @@ export default function Rutinas() {
 
 function Contenido({ onReintentar }) {
     const { data: lista, cargando, error } = useApi("/usuario/rutinas/");
-    const [elegida, setElegida] = useState(null);
+    const [elegida, setElegida] = useState(() =>
+        typeof window === "undefined"
+            ? null
+            : new URLSearchParams(window.location.search).get("rutinaId")
+    );
     const [intentoDetalle, setIntentoDetalle] = useState(0);
 
     // Si la elegida ya no existe (p. ej. el entrenador la eliminó), vuelve a la primera
-    const actual = lista?.find((r) => r.id === elegida) ?? lista?.[0];
+    const actual = lista?.find((r) => String(r.id) === String(elegida)) ?? lista?.[0];
 
     return (
         <main className="main-content" id="rutinas">

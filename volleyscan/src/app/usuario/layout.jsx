@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { getToken, getUsuario } from "@/lib/api";
 import SidebarUsuario from "../components/SidebarUsuario";
 import CampanaAvisos from "../components/avisos/CampanaAvisos";
-import "./usuario.css"
+import "./usuario.css";
 
 export default function UsuarioLayout({ children }) {
     const router = useRouter();
@@ -20,10 +20,10 @@ export default function UsuarioLayout({ children }) {
             return;
         }
         if (rol !== "atleta") {
-            if (rol === "admin") {
+            if (rol === "admin" || rol === "administrador") {
                 router.replace("/admin");
             } else if (rol === "entrenador" || rol === "coach") {
-                router.replace("/panel_entrenador");
+                router.replace("/panel_entrenador/dashboard");
             } else {
                 router.replace("/login");
             }
@@ -42,7 +42,7 @@ export default function UsuarioLayout({ children }) {
             {/* Campana de avisos: flotante arriba a la derecha */}
             <CampanaAvisos />
 
-            <main style={{ flex: 1, minWidth: 0, overflow: "auto" }}>
+            <main className="usuario-main" style={{ flex: 1, minWidth: 0 }}>
                 {children}
             </main>
         </div>
