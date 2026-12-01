@@ -42,9 +42,9 @@ export default function UsuarioLayout({ children }) {
             {/* Campana de avisos: flotante arriba a la derecha */}
             <CampanaAvisos />
 
-            <main className="usuario-main" style={{ flex: 1, minWidth: 0 }}>
+            <div className="usuario-main">
                 {children}
-            </main>
+            </div>
         </div>
     );
 }

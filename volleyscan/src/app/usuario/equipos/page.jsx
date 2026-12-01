@@ -67,7 +67,8 @@ export default function MisEquiposPage() {
     }
 
     return (
-        <div className={s.page}>
+        <main className="main-content">
+            <div className={s.page}>
             <header className={s.head}>
                 <span className={s.eyebrow}>Mi club</span>
                 <h1>Mis equipos</h1>
@@ -140,6 +141,7 @@ export default function MisEquiposPage() {
                     </ul>
                 </section>
             )}
-        </div>
+            </div>
+        </main>
     );
 }

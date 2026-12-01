@@ -1,40 +1,44 @@
-html,
-body {
-  margin: 0;
-  padding: 0;
-
-}
-
 .login-page {
   font-family: 'Poppins', sans-serif;
   background: linear-gradient(135deg, #0B1023 0%, #111A3A 50%, #050814 100%);
   color: white;
-  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  padding: 32px 16px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
+}
+
+.login-page > main {
   width: 100%;
+  flex: 0 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
 }
 
 /* ── Header ── */
-.login-header {
+.login-page .login-header {
   text-align: center;
   margin-bottom: 20px;
 }
 
-.img {
+.login-page .img {
   border-radius: 10px;
 }
 
-.logo {
+.login-page .logo {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
 }
 
-.logo-box {
+.login-page .logo-box {
   background: #050814;
   color: #0d6efd;
   font-weight: 700;
@@ -43,36 +47,32 @@ body {
   font-size: 18px;
 }
 
-.logo h2 {
+.login-page .logo h2 {
   font-size: 1.4rem;
   font-weight: 700;
   color: #fff;
 }
 
 /* ── Card ── */
-.login-container {
-  margin: 0;
-  margin-left: -40px;
-  justify-content: center;
+.login-page .login-container {
+  margin: 0 auto;
   background: #050814;
   padding: 40px;
   border-radius: 20px;
-  width: 130%;
-  max-width: 500px;
-  /* antes: 420px */
+  width: 100%;
+  max-width: 460px;
   box-shadow: 0 15px 40px rgba(0, 0, 0, .3);
-  animation: fadeIn .6s ease-in-out;
+  animation: loginFadeIn .6s ease-in-out;
 }
 
-
-.login-container h1 {
+.login-page .login-container h1 {
   text-align: center;
   margin-bottom: 5px;
   color: #0d6efd;
   font-size: 1.6rem;
 }
 
-.subtitle {
+.login-page .subtitle {
   text-align: center;
   margin-bottom: 25px;
   color: #aaa;
@@ -80,98 +80,95 @@ body {
 }
 
 /* ── Form ── */
-.form-group {
+.login-page .form-group {
   margin-bottom: 18px;
   display: flex;
   flex-direction: column;
-  width: 93%;
+  width: 100%;
 }
 
-.form-group label {
+.login-page .form-group label {
   margin-bottom: 6px;
   font-weight: 500;
   font-size: 14px;
   color: #e2e8f0;
 }
 
-.form-group input[type="email"],
-.form-group input[type="password"],
-.form-group input[type="text"] {
-  width: 107%;
-  padding: 12px;
+.login-page .form-group input[type="email"],
+.login-page .form-group input[type="password"],
+.login-page .form-group input[type="text"] {
+  width: 100%;
+  padding: 12px 14px;
   border-radius: 10px;
   border: 1px solid #333;
   background: #0f1629;
   color: #fff;
   outline: none;
   font-family: inherit;
-  font-size: 12px;
+  font-size: 14px;
   transition: border-color .3s, box-shadow .3s;
 }
 
-.form-group input:focus {
+.login-page .form-group input:focus {
   border-color: #0d6efd;
   box-shadow: 0 0 0 3px rgba(13, 110, 253, .2);
 }
 
-.input-error {
+.login-page .input-error {
   border-color: #ef4444 !important;
   box-shadow: 0 0 0 3px rgba(239, 68, 68, .2) !important;
 }
 
-.field-error-msg {
+.login-page .field-error-msg {
   color: #ef4444;
   font-size: 12px;
   margin-top: 5px;
 }
 
 /* ── Password container ── */
-.password-container {
+.login-page .password-container {
   position: relative;
   display: flex;
   flex-direction: column;
   width: 100%;
 }
 
-.password-container input {
-  padding-right: px;
+.login-page .password-container input {
+  padding-right: 44px;
 }
 
-.toggle-pass {
+.login-page .toggle-pass {
   position: absolute;
-  right: 0px;
-  top: 13px;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
   background: none;
   border: none;
   cursor: pointer;
   color: #aaa;
   display: flex;
   align-items: center;
-  padding: 0;
+  padding: 4px;
   transition: color .2s;
 }
 
-.password-container.has-error .toggle-pass {
-  top: 13px;
-}
-
-.toggle-pass:hover {
+.login-page .toggle-pass:hover {
   color: #fff;
 }
 
 /* Ocultar iconos nativos del navegador */
-input[type="password"]::-ms-reveal,
-input[type="password"]::-ms-clear {
+.login-page input[type="password"]::-ms-reveal,
+.login-page input[type="password"]::-ms-clear {
   display: none;
 }
 
-input[type="password"]::-webkit-contacts-auto-fill-button,
-input[type="password"]::-webkit-credentials-auto-fill-button {
+.login-page input[type="password"]::-webkit-contacts-auto-fill-button,
+.login-page input[type="password"]::-webkit-credentials-auto-fill-button {
   visibility: hidden;
 }
 
 /* ── Opciones ── */
-.options {
+.login-page .options {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -181,7 +178,7 @@ input[type="password"]::-webkit-credentials-auto-fill-button {
   gap: 8px;
 }
 
-.remember {
+.login-page .remember {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -189,22 +186,22 @@ input[type="password"]::-webkit-credentials-auto-fill-button {
   font-size: 13px;
 }
 
-.remember input {
+.login-page .remember input {
   accent-color: #0d6efd;
 }
 
-.forgot-password {
+.login-page .forgot-password {
   color: #0d6efd;
   text-decoration: none;
   font-size: 13px;
 }
 
-.forgot-password:hover {
+.login-page .forgot-password:hover {
   text-decoration: underline;
 }
 
 /* ── Botón login ── */
-.btn-login {
+.login-page .btn-login {
   width: 100%;
   padding: 14px;
   border-radius: 12px;
@@ -219,18 +216,18 @@ input[type="password"]::-webkit-credentials-auto-fill-button {
   transition: transform .3s, box-shadow .3s, opacity .3s;
 }
 
-.btn-login:hover:not(:disabled) {
+.login-page .btn-login:hover:not(:disabled) {
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(13, 110, 253, .4);
 }
 
-.btn-login:disabled {
+.login-page .btn-login:disabled {
   opacity: .7;
   cursor: not-allowed;
 }
 
 /* ── Divider ── */
-.divider {
+.login-page .divider {
   text-align: center;
   margin: 25px 0;
   font-size: 12px;
@@ -238,8 +235,8 @@ input[type="password"]::-webkit-credentials-auto-fill-button {
   position: relative;
 }
 
-.divider::before,
-.divider::after {
+.login-page .divider::before,
+.login-page .divider::after {
   content: '';
   position: absolute;
   top: 50%;
@@ -248,23 +245,23 @@ input[type="password"]::-webkit-credentials-auto-fill-button {
   background: #333;
 }
 
-.divider::before {
+.login-page .divider::before {
   left: 0;
 }
 
-.divider::after {
+.login-page .divider::after {
   right: 0;
 }
 
 /* ── Social ── */
-.social-buttons {
+.login-page .social-buttons {
   display: flex;
   justify-content: center;
   width: 100%;
   margin-top: 16px;
 }
 
-.btn-social {
+.login-page .btn-social {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -283,31 +280,31 @@ input[type="password"]::-webkit-credentials-auto-fill-button {
   transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
-.btn-social:hover {
+.login-page .btn-social:hover {
   background: gray;
   transform: translateY(-1px);
 }
 
 /* ── Register ── */
-.register {
+.login-page .register {
   text-align: center;
   margin-top: 20px;
   font-size: 14px;
   color: #aaa;
 }
 
-.register a {
+.login-page .register a {
   color: #0d6efd;
   text-decoration: none;
   font-weight: 500;
 }
 
-.register a:hover {
+.login-page .register a:hover {
   text-decoration: underline;
 }
 
 /* ── Toast ── */
-.toast {
+.login-page .toast {
   position: fixed;
   bottom: 24px;
   right: 24px;
@@ -321,11 +318,11 @@ input[type="password"]::-webkit-credentials-auto-fill-button {
   box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
   z-index: 9999;
   max-width: 320px;
-  animation: slideUp .25s ease;
+  animation: loginSlideUp .25s ease;
 }
 
 /* ── Animaciones ── */
-@keyframes fadeIn {
+@keyframes loginFadeIn {
   from {
     opacity: 0;
     transform: translateY(15px);
@@ -337,7 +334,7 @@ input[type="password"]::-webkit-credentials-auto-fill-button {
   }
 }
 
-@keyframes slideUp {
+@keyframes loginSlideUp {
   from {
     opacity: 0;
     transform: translateY(10px);
@@ -351,11 +348,11 @@ input[type="password"]::-webkit-credentials-auto-fill-button {
 
 /* ── Responsive ── */
 @media (max-width: 480px) {
-  .login-container {
+  .login-page .login-container {
     padding: 25px;
   }
 
-  .social-buttons {
+  .login-page .social-buttons {
     flex-direction: column;
   }
 }

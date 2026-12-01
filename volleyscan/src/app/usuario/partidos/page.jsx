@@ -42,7 +42,8 @@ export default function MisPartidosPage() {
 
     const a = datos?.acumulado;
     return (
-        <div className={s.page}>
+        <main className="main-content">
+            <div className={s.page}>
             <header className={s.head}>
                 <p className={s.eyebrow}>Competencia</p>
                 <h1>Mis partidos</h1>
@@ -98,6 +99,7 @@ export default function MisPartidosPage() {
                     </ul>
                 </>
             )}
-        </div>
+            </div>
+        </main>
     );
 }

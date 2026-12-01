@@ -279,7 +279,12 @@ export default function RegistroPage() {
             </button>
           </form>
 
-          <p className="subtitulo">¿Eres entrenador? Solicita tu cuenta al administrador.</p>
+          <p className="subtitulo" style={{ marginTop: '14px' }}>
+            ¿Eres entrenador?{' '}
+            <Link className="enlace-primario" style={{ fontWeight: 700 }} href="/solicitar-cuenta">
+              Solicita tu cuenta al administrador
+            </Link>
+          </p>
 
           {/* Redireccion */}
           <div className="redireccion-inicio">

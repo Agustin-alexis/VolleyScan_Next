@@ -1,0 +1,104 @@
+.admin-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 950;
+    background-color: rgba(5, 8, 20, 0.72);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    animation: adminModalFade 0.16s ease-out;
+}
+
+.admin-modal {
+    width: 100%;
+    max-width: 430px;
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 1.5rem;
+    color: #f8fafc;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    font-family: system-ui, -apple-system, sans-serif;
+    animation: adminModalPop 0.18s ease-out;
+}
+
+.admin-modal__title {
+    margin: 0 0 0.65rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #f8fafc;
+}
+
+.admin-modal__text {
+    margin: 0 0 1.4rem;
+    font-size: 0.92rem;
+    line-height: 1.5;
+    color: #cbd5e1;
+}
+
+.admin-modal__text strong {
+    color: #ffffff;
+}
+
+.admin-modal__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.65rem;
+}
+
+.admin-modal__btn {
+    border: none;
+    border-radius: 8px;
+    padding: 0.6rem 1.05rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.admin-modal__btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.admin-modal__btn--cancel {
+    background-color: #334155;
+    color: #f8fafc;
+}
+
+.admin-modal__btn--cancel:hover:not(:disabled) {
+    background-color: #475569;
+}
+
+.admin-modal__btn--danger {
+    background-color: #ef4444;
+    color: #ffffff;
+}
+
+.admin-modal__btn--danger:hover:not(:disabled) {
+    background-color: #dc2626;
+}
+
+@keyframes adminModalFade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes adminModalPop {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}

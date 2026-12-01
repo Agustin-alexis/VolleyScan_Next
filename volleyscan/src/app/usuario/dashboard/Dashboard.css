@@ -351,14 +351,6 @@
   width: fit-content;
 }
 
-.main-content {
-  flex: 1;
-  min-width: 0;
-  padding: 30px;
-  background: var(--bg-base);
-  min-height: 100vh;
-}
-
 /* ── Quick Access ── */
 .quick-access__title {
   font-family: var(--font-head);
@@ -493,10 +485,6 @@
 }
 
 @media (max-width: 480px) {
-  .main-content {
-    padding: 18px 14px;
-  }
-
   .welcome__title {
     font-size: 1.35rem;
   }

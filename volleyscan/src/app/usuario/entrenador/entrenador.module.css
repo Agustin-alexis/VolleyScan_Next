@@ -3,7 +3,7 @@
   --bg: #0b0f1a; --card: #111827; --card2: #0e1422; --border: #1f2634;
   --blue: #3b82f6; --blue-l: #60a5fa; --green: #22c55e; --orange: #f97316;
   --text: #f1f5f9; --text2: #cbd5e1; --muted: #94a3b8;
-  max-width: 1040px; margin: 0 auto; padding: 28px 20px 80px; color: var(--text2); font-family: inherit; line-height: 1.45;
+  width: 100%; box-sizing: border-box; color: var(--text2); font-family: inherit; line-height: 1.45;
 }
 .page *, .page *::before, .page *::after { box-sizing: border-box; }
 :where(.page) :where(h1, h2, h3, p, ul, ol, dl, dd, figure) { margin: 0; padding: 0; }
@@ -53,6 +53,5 @@
 .vacio { background: var(--card); border: 1px dashed var(--border); border-radius: 20px; padding: 32px; text-align: center; color: var(--muted); }
 
 @media (max-width: 520px) {
-  .page { padding: 18px 12px 60px; }
   .buscar { min-width: 0; width: 100%; }
 }

@@ -37,14 +37,15 @@ export default function MiNivelPage() {
         })();
     }, []);
 
-    if (estado === "cargando") return <main className={s.page}><p className={s.estado}>Cargando tu nivel…</p></main>;
-    if (estado === "error") return <main className={s.page}><div className={s.alerta} role="alert">{error}</div></main>;
+    if (estado === "cargando") return <main className="main-content"><div className={s.page}><p className={s.estado}>Cargando tu nivel…</p></div></main>;
+    if (estado === "error") return <main className="main-content"><div className={s.page}><div className={s.alerta} role="alert">{error}</div></div></main>;
 
     const idx = NIVELES.indexOf(d.nivel);
     const av = d.avance;
 
     return (
-        <main className={s.page}>
+        <main className="main-content">
+            <div className={s.page}>
             <header className={s.head}>
                 <p className={s.eyebrow}>Mi progreso</p>
                 <h1>Mi nivel</h1>
@@ -148,6 +149,7 @@ export default function MiNivelPage() {
                         </ul>
                     )}
                 </section>
+            </div>
             </div>
         </main>
     );

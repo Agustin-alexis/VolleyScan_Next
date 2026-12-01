@@ -83,7 +83,8 @@ export default function MiEntrenadorPage() {
     }, [entrenadores, q]);
 
     return (
-        <section className={s.page} aria-label="Mi entrenador">
+        <main className="main-content">
+            <section className={s.page} aria-label="Mi entrenador">
             <header className={s.head}>
                 <span className={s.eyebrow}>Perfil de atleta</span>
                 <h1>Mi entrenador</h1>
@@ -157,6 +158,7 @@ export default function MiEntrenadorPage() {
                     )}
                 </section>
             )}
-        </section>
+            </section>
+        </main>
     );
 }

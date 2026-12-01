@@ -108,7 +108,8 @@ export default function MiHorarioPage() {
     const cambiarMes = (n) => setMes(new Date(mes.getFullYear(), mes.getMonth() + n, 1));
 
     return (
-        <div className={s.page}>
+        <main className="main-content">
+            <div className={s.page}>
             <header className={s.head}>
                 <span className={s.eyebrow}>Mi agenda</span>
                 <h1>Horario</h1>
@@ -169,6 +170,7 @@ export default function MiHorarioPage() {
                     </section>
                 );
             })}
-        </div>
+            </div>
+        </main>
     );
 }

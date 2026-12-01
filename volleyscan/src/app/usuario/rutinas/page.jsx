@@ -16,8 +16,7 @@ import {
 import { useApi } from "@/lib/UseApi";
 import { api } from "@/lib/api";
 
-import "./rutinas.css"; // tu CSS global (se conserva tal cual)
-import s from "./rutinas.module.css"; // estilos del rediseño
+import s from "./rutinas.module.css"; // estilos aislados del rediseño (sin importar rutinas.css global)
 
 const NIVELES = ["principiante", "intermedio", "avanzado", "profesional"];
 
