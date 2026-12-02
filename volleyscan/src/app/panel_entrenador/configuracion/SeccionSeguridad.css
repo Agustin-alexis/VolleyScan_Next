@@ -1,0 +1,96 @@
+.seg-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.seg-notice {
+  background: rgba(247, 183, 49, 0.08);
+  border: 1px solid rgba(247, 183, 49, 0.28);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 12.5px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.seg-dev-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.seg-dev-header .setting-card-title {
+  margin-bottom: 0;
+}
+
+.seg-dev-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.seg-dev-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--panel3);
+  border: 1px solid var(--border);
+}
+
+.seg-dev-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.seg-dev-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.seg-dev-meta {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.seg-badge-actual {
+  font-size: 10.5px;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: rgba(38, 222, 129, 0.14);
+  border: 1px solid rgba(38, 222, 129, 0.35);
+  color: var(--success);
+  font-weight: 600;
+}
+
+.seg-state {
+  padding: 18px 12px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.seg-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--danger);
+}
+
+.seg-btn-sm {
+  padding: 6px 12px;
+  font-size: 12px;
+}
