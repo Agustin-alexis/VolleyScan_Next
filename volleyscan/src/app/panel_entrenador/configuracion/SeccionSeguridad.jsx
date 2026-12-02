@@ -1,6 +1,7 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
 import { api, ApiError } from '@/lib/api';
+import FormularioContrasena from '../../usuario/perfil/_components/SeccionSeguridad';
 import './SeccionSeguridad.css';
 
 function formatearFecha(iso) {
@@ -84,13 +85,14 @@ export default function SeccionSeguridad({ onToast, onSolicitarLogout }) {
       </header>
 
       <div className="seg-stack">
-        <div className="setting-card">
+        <div className="setting-card seg-pwd-form">
           <div className="setting-card-title">Contraseña</div>
-          <div className="seg-notice">
-            El cambio directo de contraseña desde el panel de entrenador aún no tiene un
-            endpoint habilitado en el servidor. Si necesitas restablecerla, usa la opción
-            «¿Olvidaste tu contraseña?» en la pantalla de inicio de sesión.
-          </div>
+          <FormularioContrasena
+            endpoint="/panel/perfil/password"
+            mostrarZonaPeligro={false}
+            embedded
+            showToast={(msg) => onToast('✓', msg, 'var(--success)')}
+          />
         </div>
 
         <div className="setting-card">
