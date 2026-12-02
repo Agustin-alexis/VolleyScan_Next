@@ -10,18 +10,12 @@ import './style.css'
 
 /* ── DATOS ── */
 
+const API = process.env.NEXT_PUBLIC_API_URL ?? 'http://127.0.0.1:8000/api'
+
 const NAV = [
   { id: 'inicio', label: 'Inicio' },
   { id: 'tecnologia', label: 'Tecnología' },
   { id: 'metricas', label: 'Métricas' },
-  { id: 'planes', label: 'Planes' },
-]
-
-const STATS = [
-  { value: 38, suffix: '%+', label: 'Mejora promedio', color: 'gold' },
-  { value: 120, suffix: '+', label: 'Atletas analizados', color: 'cyan' },
-  { value: 95, suffix: '%', label: 'Satisfacción', color: 'gold' },
-  { value: 10000, suffix: '+', label: 'Sesiones procesadas', color: 'cyan' },
 ]
 
 const TECH = [
@@ -44,44 +38,6 @@ const TECH = [
     id: 'tiempo',
     title: 'Análisis en tiempo real',
     desc: 'Procesamiento instantáneo de video.',
-  },
-]
-
-const PLANS = [
-  {
-    name: 'Novato',
-    featured: false,
-    desc: 'Perfecto para comenzar.',
-    price: 'Gratis',
-    priceSuffix: '',
-    features: ['5 análisis por mes', 'Detección básica', 'Historial', 'Soporte'],
-    btn: 'Comenzar Gratis',
-    btnClass: 'vs-btn-plan vs-outline',
-  },
-  {
-    name: 'Atleta Profesional',
-    featured: true,
-    desc: 'Para atletas serios.',
-    price: '$19.99',
-    priceSuffix: '/ mes',
-    features: [
-      'Análisis ilimitados',
-      'IA avanzada',
-      'Comparación con pros',
-      'Retroalimentación personalizada',
-    ],
-    btn: 'Elegir Plan',
-    btnClass: 'vs-btn-plan vs-gold-btn',
-  },
-  {
-    name: 'Club',
-    featured: false,
-    desc: 'Ideal para equipos.',
-    price: '$49.99',
-    priceSuffix: '/ mes',
-    features: ['Hasta 30 atletas', 'Panel entrenador', 'Estadísticas', 'Soporte dedicado'],
-    btn: 'Contactar',
-    btnClass: 'vs-btn-plan vs-outline vs-cyan',
   },
 ]
 
@@ -216,11 +172,33 @@ const VISUALES = {
 /* ── COMPONENTE PRINCIPAL ── */
 
 export default function Home() {
-  const countersRef = useRef([])
   const progressRef = useRef(null)
 
   const [menuOpen, setMenuOpen] = useState(false)
   const [activo, setActivo] = useState('inicio')
+  const [stats, setStats] = useState(null)
+  const [cargandoStats, setCargandoStats] = useState(true)
+  const [statsError, setStatsError] = useState(false)
+
+  /* ── Cargar estadísticas reales del backend ── */
+  useEffect(() => {
+    const controller = new AbortController()
+    fetch(`${API}/estadisticas-publicas`, { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error('HTTP'))))
+      .then((data) => {
+        setStats(data)
+        setStatsError(false)
+      })
+      .catch((err) => {
+        if (err?.name === 'AbortError') return
+        setStats(null)
+        setStatsError(true)
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setCargandoStats(false)
+      })
+    return () => controller.abort()
+  }, [])
 
   /* ── Barra de progreso ── */
   useEffect(() => {
@@ -257,31 +235,50 @@ export default function Home() {
     return () => io.disconnect()
   }, [])
 
-  /* ── Contadores ── */
-  useEffect(() => {
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return
-          io.unobserve(entry.target)
-          const el = entry.target
-          const { value, suffix } = STATS[Number(el.dataset.i)]
-          const t0 = performance.now()
-          const dur = 1200
-          const tick = (now) => {
-            const p = Math.min(1, (now - t0) / dur)
-            const eased = 1 - Math.pow(1 - p, 3)
-            el.textContent = miles(Math.round(value * eased)) + suffix
-            if (p < 1) requestAnimationFrame(tick)
-          }
-          requestAnimationFrame(tick)
-        })
-      },
-      { threshold: 0.6 },
-    )
-    countersRef.current.forEach((el) => el && io.observe(el))
-    return () => io.disconnect()
-  }, [])
+  const metricas = [
+    {
+      label: 'Atletas registrados',
+      color: 'gold',
+      display: cargandoStats
+        ? '…'
+        : stats
+          ? miles(stats.atletas_registrados ?? 0)
+          : '—',
+    },
+    {
+      label: 'Sesiones procesadas',
+      color: 'cyan',
+      display: cargandoStats
+        ? '…'
+        : stats
+          ? miles(stats.sesiones_procesadas ?? 0)
+          : '—',
+    },
+    {
+      label: 'Gestos evaluados',
+      color: 'gold',
+      display: cargandoStats
+        ? '…'
+        : stats
+          ? miles(stats.repeticiones_evaluadas ?? 0)
+          : '—',
+    },
+    {
+      label: 'Puntuación promedio',
+      color: 'cyan',
+      display: cargandoStats
+        ? '…'
+        : stats && stats.puntuacion_promedio !== null && stats.puntuacion_promedio !== undefined
+          ? `${stats.puntuacion_promedio}%`
+          : '—',
+    },
+  ]
+
+  const heroSesiones = cargandoStats
+    ? '…'
+    : stats
+      ? miles(stats.sesiones_procesadas ?? 0)
+      : '—'
 
   return (
     <div className="dashboard-page-container">
@@ -314,17 +311,9 @@ export default function Home() {
                 </a>
               </li>
             ))}
-            <li className="vs-menu-mobile">
-              <a href="#planes" onClick={() => setMenuOpen(false)}>
-                Ver Planes
-              </a>
-            </li>
           </ul>
 
           <div className="vs-nav-actions">
-            <a className="vs-btn-outline" href="#planes">
-              Ver Planes
-            </a>
             <Link className="vs-btn-nav-login" href="/login">
               Iniciar sesión
             </Link>
@@ -372,7 +361,7 @@ export default function Home() {
                 <strong>3D</strong> ángulos en vivo
               </li>
               <li>
-                <strong>0</strong> videos subidos
+                <strong>{heroSesiones}</strong> análisis procesados
               </li>
             </ul>
           </article>
@@ -438,66 +427,22 @@ export default function Home() {
         <section className="vs-section vs-results" id="metricas">
           <header className="vs-section-head">
             <h2>Resultados que hablan</h2>
-            <p>Mejoras significativas en atletas profesionales.</p>
+            <p>
+              {statsError
+                ? 'Métricas globales en vivo (servidor no disponible en este momento).'
+                : 'Cifras reales registradas en VolleyScan AI.'}
+            </p>
           </header>
 
           <div className="vs-readout">
-            {STATS.map((stat, i) => (
+            {metricas.map((stat) => (
               <article key={stat.label} className={`vs-stat vs-${stat.color}`}>
-                <h3
-                  ref={(el) => (countersRef.current[i] = el)}
-                  data-i={i}
-                >
-                  {miles(stat.value)}
-                  {stat.suffix}
-                </h3>
+                <h3>{stat.display}</h3>
                 <p>{stat.label}</p>
               </article>
             ))}
           </div>
         </section>
-
-        {/* PLANES */}
-        <section className="vs-section vs-pricing" id="planes">
-          <header className="vs-section-head">
-            <h2>Elige tu plan</h2>
-            <p>Planes diseñados para atletas individuales y clubes.</p>
-          </header>
-
-          <div className="vs-pricing-grid">
-            {PLANS.map((plan) => (
-              <article
-                key={plan.name}
-                className={`vs-plan ${plan.featured ? 'vs-featured' : ''}`}
-              >
-                {plan.featured && <span className="vs-plan-badge">Más popular</span>}
-
-                <h3>{plan.name}</h3>
-                <p className="vs-plan-desc">{plan.desc}</p>
-
-                <div className="vs-price">
-                  {plan.featured ? <span className="vs-price-gold">{plan.price}</span> : plan.price}
-                  <small>{plan.priceSuffix}</small>
-                </div>
-
-                <ul>
-                  {plan.features.map((f) => (
-                    <li key={f}>
-                      <span className="vs-check" aria-hidden="true">✓</span>
-                      {f}
-                    </li>
-                  ))}
-                </ul>
-
-                <Link href="/registro" className={plan.btnClass}>
-                  {plan.btn}
-                </Link>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        
       </main>
 
 {/* FOOTER */}
