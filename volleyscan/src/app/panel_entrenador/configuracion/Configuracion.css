@@ -166,6 +166,9 @@
   border: 1px solid var(--border);
   border-radius: 14px;
   padding: 20px;
+  box-sizing: border-box;
+  min-width: 0;
+  overflow: hidden;
   transition: border-color 0.2s;
 }
 .setting-card:hover { border-color: rgba(124, 92, 252, 0.2); }
@@ -189,7 +192,7 @@
 }
 .field-row:last-child { border-bottom: none; padding-bottom: 0; }
 .field-row:first-of-type { padding-top: 0; }
-.field-info { flex: 1; min-width: 0; }
+.field-info { flex: 1; min-width: 0; padding-right: 16px; }
 .field-name { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 2px; }
 .field-desc { font-size: 11px; color: var(--muted); line-height: 1.4; }
 
@@ -231,7 +234,11 @@
   font-size: 13px;
   padding: 8px 28px 8px 12px;
   outline: none;
-  min-width: 160px;
+  width: 192px;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  flex-shrink: 0;
   cursor: pointer;
 }
 .field-select option { background: #1a1e30; }
@@ -301,5 +308,18 @@
   }
   .snav-item { width: auto; margin-bottom: 0; white-space: nowrap; }
   .settings-content { padding: 16px; }
-  .field-select { min-width: 130px; }
+}
+
+@media (max-width: 640px) {
+  .field-row:has(.field-select) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .field-row:has(.field-select) .field-info {
+    padding-right: 0;
+  }
+  .field-select {
+    width: 100%;
+  }
 }
