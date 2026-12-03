@@ -331,7 +331,7 @@ export default function TecnicaFoto({ rep, numero, mirrored = false, modoInicial
                             onClick={() => speakCoachFeedback(vozTexto)}
                             title="Escuchar evaluación del Coach IA"
                         >
-                            🔊 Escuchar Coach
+                            Escuchar Coach
                         </button>
                     </div>
                     <p className={styles.sub}>
@@ -347,7 +347,7 @@ export default function TecnicaFoto({ rep, numero, mirrored = false, modoInicial
                         className={styles.modeBtn}
                         onClick={() => setModoVista('fases')}
                     >
-                        🔬 4 Fases
+                        4 Fases
                     </button>
                     <button
                         type="button"
@@ -356,7 +356,7 @@ export default function TecnicaFoto({ rep, numero, mirrored = false, modoInicial
                         className={styles.modeBtn}
                         onClick={() => setModoVista('3d')}
                     >
-                        🧊 Replay 3D ({secuencia3D.length}f)
+                        Replay 3D ({secuencia3D.length}f)
                     </button>
                     {tieneBackendExtras && (
                         <button
@@ -366,13 +366,13 @@ export default function TecnicaFoto({ rep, numero, mirrored = false, modoInicial
                             className={styles.modeBtn}
                             onClick={() => setModoVista('ablacion')}
                         >
-                            📊 Ablación &amp; GIF
+                            Ablación &amp; GIF
                         </button>
                     )}
                 </div>
 
                 <button type="button" className={styles.close} onClick={onClose} aria-label="Cerrar">
-                    ×
+                    
                 </button>
             </header>
 

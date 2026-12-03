@@ -151,7 +151,7 @@ const ModuloFatigaNeuromuscular = forwardRef(function ModuloFatigaNeuromuscular(
             <div className="vs-card-header">
                 <div>
                     <h2 className="vs-card-title">
-                        <span>📉</span> Panel de Fatiga Neuromuscular
+                        <span></span> Panel de Fatiga Neuromuscular
                     </h2>
                     <p className="text-xs text-slate-400 mt-1">
                         Monitoreo longitudinal de la degradación del rendimiento físico: Altura del Salto (cm) vs. Ángulo de Extensión del Codo en t0 (°). Alerta clínica en rojo si cae &gt; 20% respecto al Pico Máximo.
@@ -162,17 +162,17 @@ const ModuloFatigaNeuromuscular = forwardRef(function ModuloFatigaNeuromuscular(
                     className={`badge-tag ${fatigaSeries.hayAlertaClinica ? 'badge-red' : 'badge-green'}`}
                 >
                     {fatigaSeries.hayAlertaClinica
-                        ? '🚨 RIESGO DE LESIÓN (>20% CAÍDA)'
+                        ? ' RIESGO DE LESIÓN (>20% CAÍDA)'
                         : fatigaSeries.labels.length > 0
-                          ? 'Rendimiento Estable (<20% variación)'
-                          : 'Monitoreando Línea Base'}
+                        ? 'Rendimiento Estable (<20% variación)'
+                        : 'Monitoreando Línea Base'}
                 </div>
             </div>
 
             {fatigaSeries.hayAlertaClinica && (
                 <div id="alertaClinicaFatigaBox" className="vs-fatigue-clinical-alert">
                     <div>
-                        🚨 <span id="txtAlertaClinicaFatiga">{fatigaSeries.mensajeAlertaClinica}</span>
+                        <span id="txtAlertaClinicaFatiga">{fatigaSeries.mensajeAlertaClinica}</span>
                     </div>
                 </div>
             )}

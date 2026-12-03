@@ -351,8 +351,8 @@ export default function PanelRutinaGuiada({
                                     ej.completado
                                         ? 'bg-emerald-500/15 border-emerald-400/40 text-emerald-300'
                                         : actual
-                                          ? 'bg-cyan-500/20 border-cyan-400/70 text-white font-bold'
-                                          : 'bg-slate-900/70 border-slate-700/70 text-slate-400'
+                                        ? 'bg-cyan-500/20 border-cyan-400/70 text-white font-bold'
+                                        : 'bg-slate-900/70 border-slate-700/70 text-slate-400'
                                 }`}
                             >
                                 {ej.completado ? (

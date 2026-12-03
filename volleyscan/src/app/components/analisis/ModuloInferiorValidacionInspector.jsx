@@ -35,28 +35,28 @@ export default function ModuloInferiorValidacionInspector({
         Array.isArray(live?.angulos8) && live.angulos8.length >= 8
             ? live.angulos8
             : Array.isArray(m.angulos_cinematicos) && m.angulos_cinematicos.length >= 8
-              ? m.angulos_cinematicos
-              : Array.isArray(secuenciaMostrada?.angulos_cinematicos)
+            ? m.angulos_cinematicos
+            : Array.isArray(secuenciaMostrada?.angulos_cinematicos)
                 ? secuenciaMostrada.angulos_cinematicos
                 : [];
     const ventana25Len = Array.isArray(live?.ventanaAngulos25)
         ? live.ventanaAngulos25.length
         : Array.isArray(secuenciaMostrada?.ventana_angulos_25)
-          ? secuenciaMostrada.ventana_angulos_25.length
-          : 0;
+        ? secuenciaMostrada.ventana_angulos_25.length
+        : 0;
     const ratioVal =
         live?.ratioVisibilidadPct !== undefined && live?.ratioVisibilidadPct !== null
             ? live.ratioVisibilidadPct
             : m.cuerpo_completo_visible
-              ? 100
-              : 0;
+            ? 100
+            : 0;
 
     const ampNorm =
         m.amplitud_brazo_norm !== undefined
             ? m.amplitud_brazo_norm
             : m.recorrido_muneca && m.L_torso
-              ? (m.recorrido_muneca / m.L_torso).toFixed(2)
-              : '--';
+            ? (m.recorrido_muneca / m.L_torso).toFixed(2)
+            : '--';
 
     // Prioriza vector de probabilidad en vivo durante captura; usa vector final evaluado tras completar secuencia
     const probsLive = m.vector_probabilidad_gestos || {};
@@ -212,7 +212,7 @@ export default function ModuloInferiorValidacionInspector({
 
                 {/* Conclusión Experimental */}
                 <div id="boxConclusionCientifica" className="vs-conclusion-box">
-                    <strong>💡 Conclusión Experimental de la Hipótesis:</strong>{' '}
+                    <strong>Conclusión Experimental de la Hipótesis:</strong>{' '}
                     <span id="txtConclusionExperimental">
                         {resumenCientifico.conclusion_experimental ||
                             'El Método C demuestra una precisión superior al suprimir las distorsiones angulares de proyección plana en el impacto (escorzo 2D) y diagnosticar de forma encadenada la técnica deportiva desde la preparación hasta el aterrizaje seguro.'}
@@ -227,14 +227,14 @@ export default function ModuloInferiorValidacionInspector({
                 <div className="vs-card-header">
                     <div>
                         <h2 className="vs-card-title">
-                            <span>🛠️</span> Inspector de Variables y Telemetría Cruda
+                            <span></span> Inspector de Variables y Telemetría Cruda
                         </h2>
                         <p className="text-xs text-slate-400 mt-1">
                             Auditoría en tiempo real de normalización antropométrica invariante a la distancia, cinemática 3D y probabilidades Bayesianas.
                         </p>
                     </div>
                     <button type="button" onClick={onExportarJson} className="btn-export-json">
-                        📥 Exportar Log JSON de Última Secuencia
+                        Exportar Log JSON de Última Secuencia
                     </button>
                 </div>
 
@@ -242,7 +242,7 @@ export default function ModuloInferiorValidacionInspector({
                     {/* Columna 1: Puerta de Cuerpo Completo */}
                     <div className="vs-inspector-col">
                         <div className="vs-inspector-title">
-                            <span>🛡️</span> Puerta de Integridad
+                            <span></span> Puerta de Integridad
                         </div>
                         <div className="vs-telemetry-row">
                             <span>Ratio Últimos 15 Frames:</span>
@@ -282,7 +282,7 @@ export default function ModuloInferiorValidacionInspector({
                     {/* Columna 2: Normalización Antropométrica */}
                     <div className="vs-inspector-col">
                         <div className="vs-inspector-title">
-                            <span>📏</span> Normalización Antropométrica
+                            <span></span> Normalización Antropométrica
                         </div>
                         <div className="vs-telemetry-row">
                             <span>Base Torso (L_torso):</span>
@@ -317,7 +317,7 @@ export default function ModuloInferiorValidacionInspector({
                     {/* Columna 3: Cinemática Deportiva */}
                     <div className="vs-inspector-col">
                         <div className="vs-inspector-title">
-                            <span>⚡</span> Cinemática de Grado Deportivo
+                            <span></span> Cinemática de Grado Deportivo
                         </div>
                         <div className="vs-telemetry-row">
                             <span>Vel. Angular Codo (ω):</span>
@@ -350,7 +350,7 @@ export default function ModuloInferiorValidacionInspector({
                     {/* Columna 4: Vector de Probabilidad en Vivo */}
                     <div className="vs-inspector-col">
                         <div className="vs-inspector-title">
-                            <span>📊</span> Vector de Probabilidad en Vivo
+                            <span></span> Vector de Probabilidad en Vivo
                         </div>
                         {PROBABILIDAD_ITEMS.map((item) => {
                             const val = getProbVal(item.key);
@@ -388,7 +388,7 @@ export default function ModuloInferiorValidacionInspector({
                     }}
                 >
                     <div className="text-xs text-slate-300 font-semibold">
-                        📐 Vector 8 Ángulos en Vivo (Ventana deque: <span className="text-cyan-400">{ventana25Len}/25 frames</span>):
+                        Vector 8 Ángulos en Vivo (Ventana deque: <span className="text-cyan-400">{ventana25Len}/25 frames</span>):
                     </div>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.65rem', fontSize: '0.76rem' }}>
                         <span className="badge-tag badge-cyan">
@@ -420,7 +420,7 @@ export default function ModuloInferiorValidacionInspector({
                     </span>
                 </div>
                 <button type="button" onClick={onRepetirAudio} className="btn-pill-outline">
-                    🔁 Repetir Audio
+                    Repetir Audio
                 </button>
             </div>
         </>

@@ -64,27 +64,27 @@ export default function ModuloSuperiorLaboratorio({
 
     const dynamicAspectRatio = `${videoDims.width} / ${videoDims.height}`;
 
-    let hudBadgeText = '🟢 CALIBRADO / LISTO (MONITOREANDO)';
+    let hudBadgeText = 'CALIBRADO / LISTO (MONITOREANDO)';
     let hudBadgeColor = 'var(--neon-green)';
     let hudBadgeGlow = 'var(--glow-green)';
 
     if (!camaraActiva && !backendConnected) {
-        hudBadgeText = cargandoIA ? '⏳ CARGANDO MEDIAPIPE...' : '⚪ CÁMARA EN ESPERA';
+        hudBadgeText = cargandoIA ? 'CARGANDO MEDIAPIPE...' : 'CÁMARA EN ESPERA';
         hudBadgeColor = 'var(--neon-cyan)';
         hudBadgeGlow = 'var(--glow-cyan)';
     } else if (enCalibracion || estadoBuf === 'CALIBRANDO') {
-        hudBadgeText = `🔒 CALIBRANDO POSICIÓN 'T' (${framesCal}/${framesReq})`;
+        hudBadgeText = `CALIBRANDO POSICIÓN 'T' (${framesCal}/${framesReq})`;
         hudBadgeColor = 'var(--neon-yellow)';
         hudBadgeGlow = 'var(--glow-yellow)';
     } else if (estadoBuf === 'ENCUADRE_INCOMPLETO') {
-        hudBadgeText = '⚠️ ENCUADRE INCOMPLETO (CUERPO ENTERO REQUERIDO)';
+        hudBadgeText = 'ENCUADRE INCOMPLETO (CUERPO ENTERO REQUERIDO)';
         hudBadgeColor = 'var(--neon-red)';
         hudBadgeGlow = 'var(--glow-red)';
     } else if (
         estadoBuf === 'USUARIO DE ESPALDAS - ESPERANDO POSICIÓN FRONTAL' ||
         estadoBuf === 'ENCUADRE INVÁLIDO - USUARIO DE ESPALDAS'
     ) {
-        hudBadgeText = '⚠️ USUARIO DE ESPALDAS - ESPERANDO POSICIÓN FRONTAL';
+        hudBadgeText = 'USUARIO DE ESPALDAS - ESPERANDO POSICIÓN FRONTAL';
         hudBadgeColor = 'var(--neon-red)';
         hudBadgeGlow = 'var(--glow-red)';
     } else if (estadoBuf === 'T0_DETECTADO' || estadoBuf === 'ESPERANDO_POST') {
@@ -117,7 +117,7 @@ export default function ModuloSuperiorLaboratorio({
             <nav className="vs-navbar w-full max-w-none rounded-xl">
                 <div className="vs-navbar-inner w-full max-w-none">
                     <a href="#inicioHero" className="vs-logo">
-                        <span className="vs-logo-icon">🏐</span>
+                        <span className="vs-logo-icon"></span>
                         <span>
                             VolleyScan <span className="vs-logo-ai">AI</span>
                         </span>
@@ -133,19 +133,19 @@ export default function ModuloSuperiorLaboratorio({
                             <a href="#laboratorio3D">Laboratorio 3D</a>
                         </li>
                         <li>
-                            <a href="#seccionTimeline">⏱️ Timeline</a>
+                            <a href="#seccionTimeline">Timeline</a>
                         </li>
                         <li>
                             <a href="#seccionFases">Visor 4 Fases</a>
                         </li>
                         <li>
-                            <a href="#seccionFatigaNeuromuscular">📉 Fatiga</a>
+                            <a href="#seccionFatigaNeuromuscular"> Fatiga</a>
                         </li>
                         <li>
-                            <a href="#seccionAblacion">🔬 Validación Científica</a>
+                            <a href="#seccionAblacion"> Validación Científica</a>
                         </li>
                         <li>
-                            <a href="#seccionInspector">🛠️ Inspector</a>
+                            <a href="#seccionInspector"> Inspector</a>
                         </li>
                     </ul>
 
@@ -156,7 +156,7 @@ export default function ModuloSuperiorLaboratorio({
                             onClick={onToggleVoz}
                             className={`btn-pill-outline ${vozActiva ? 'active' : ''}`}
                         >
-                            {vozActiva ? '🔊 Coach Voz: ON' : '🔇 Coach Voz: OFF'}
+                            {vozActiva ? ' Coach Voz: ON' : ' Coach Voz: OFF'}
                         </button>
                         <button
                             type="button"
@@ -166,10 +166,10 @@ export default function ModuloSuperiorLaboratorio({
                             className={camaraActiva ? 'btn-pill-outline active' : 'btn-primary-cyan'}
                         >
                             {cargandoIA
-                                ? '⏳ Preparando MediaPipe...'
+                                ? ' Preparando MediaPipe...'
                                 : camaraActiva
-                                  ? '⏹ Detener Cámara'
-                                  : '⚡ Iniciar Cámara 3D'}
+                                ? ' Detener Cámara'
+                                : ' Iniciar Cámara 3D'}
                         </button>
                     </div>
                 </div>
@@ -211,12 +211,12 @@ export default function ModuloSuperiorLaboratorio({
                             className="vs-select"
                             aria-label="Seleccionar gesto técnico"
                         >
-                            <option value="auto">⚡ Detección Automática (IA)</option>
-                            <option value="remate">💥 Remate (Ataque Aéreo)</option>
-                            <option value="saque">🎯 Saque (Servicio en Salto)</option>
-                            <option value="voleo">🙌 Voleo (Pase de Dedos)</option>
-                            <option value="bloqueo">🧱 Bloqueo Defensivo</option>
-                            <option value="recepcion">🛡️ Recepción / Antebrazos</option>
+                            <option value="auto"> Detección Automática (IA)</option>
+                            <option value="remate"> Remate (Ataque Aéreo)</option>
+                            <option value="saque"> Saque (Servicio en Salto)</option>
+                            <option value="voleo"> Voleo (Pase de Dedos)</option>
+                            <option value="bloqueo"> Bloqueo Defensivo</option>
+                            <option value="recepcion"> Recepción / Antebrazos</option>
                         </select>
                     </div>
 
@@ -229,23 +229,23 @@ export default function ModuloSuperiorLaboratorio({
                             className={camaraActiva ? 'btn-pill-outline active' : 'btn-primary-cyan'}
                         >
                             {cargandoIA
-                                ? '⏳ Iniciando...'
+                                ? ' Iniciando...'
                                 : camaraActiva
-                                  ? '⏹ Detener Visor 3D'
-                                  : '▶ Activar Visor 3D'}
+                                ? ' Detener Visor 3D'
+                                : ' Activar Visor 3D'}
                         </button>
                         <button type="button" onClick={onReiniciarBuffer} className="btn-pill-outline">
-                            🔄 Resetear Búfer
+                            Resetear Búfer
                         </button>
                         <button type="button" id="btnExportarPDF" onClick={onFinalizarPDF} className="btn-danger-pdf">
-                            📥 Finalizar Sesión y Exportar PDF
+                            Finalizar Sesión y Exportar PDF
                         </button>
                     </div>
                 </div>
 
                 {camStatus === 'error' && camError && (
                     <div className="vs-fatigue-clinical-alert" role="alert">
-                        <span>⚠️ {camError}</span>
+                        <span>{camError}</span>
                     </div>
                 )}
 
@@ -314,21 +314,21 @@ export default function ModuloSuperiorLaboratorio({
                                             calibracion.tipo === 'calibracion_exitosa'
                                                 ? 'calibracion-exito'
                                                 : calibracion.alertaLuz
-                                                  ? 'calibracion-error'
-                                                  : ''
+                                                ? 'calibracion-error'
+                                                : ''
                                         }`}
                                     >
                                         <div id="badgeEstadoCalibracion" className="vs-calibration-badge">
                                             {calibracion.tipo === 'calibracion_exitosa'
-                                                ? '✅ CALIBRADO / LISTO'
-                                                : "🔒 CALIBRANDO POSICIÓN 'T'"}
+                                                ? 'CALIBRADO / LISTO'
+                                                : "CALIBRANDO POSICIÓN 'T'"}
                                         </div>
                                         <p id="txtMensajeCalibracion" className="vs-calibration-msg">
                                             {calibracion.mensaje}
                                         </p>
                                         {calibracion.alertaLuz && (
                                             <div id="alertaLuzCalibracion" className="vs-calibration-alert">
-                                                ⚠️{' '}
+                                                {' '}
                                                 <span id="txtAlertaLuzCalibracion">
                                                     {calibracion.mensaje}
                                                 </span>
@@ -357,7 +357,7 @@ export default function ModuloSuperiorLaboratorio({
                                                 onClick={onSaltarCalibracion}
                                                 className="vs-skip-calib-btn"
                                             >
-                                                ⚡ Saltar calibración (modo activo)
+                                                Saltar calibración (modo activo)
                                             </button>
                                         )}
                                     </div>
@@ -384,7 +384,7 @@ export default function ModuloSuperiorLaboratorio({
                         {/* TARJETA PRINCIPAL 1: ALTURA DE SALTO (CM) */}
                         <div className="vs-metric-card-pro vs-card-jump-hero h-full flex flex-col justify-between p-5 rounded-xl">
                             <div className="vs-metric-card-header">
-                                <span className="vs-metric-card-label">🚀 Altura de Salto (cm)</span>
+                                <span className="vs-metric-card-label">Altura de Salto (cm)</span>
                                 <span id="metricTiempoVueloHero" className="vs-metric-pill-cyan">
                                     Vuelo: {Number(tvMostrar).toFixed(2)} s
                                 </span>
@@ -405,7 +405,7 @@ export default function ModuloSuperiorLaboratorio({
                         {/* TARJETA PRINCIPAL 2: GESTO DETECTADO + CONFIANZA */}
                         <div className="vs-metric-card-pro vs-card-gesture-hero h-full flex flex-col justify-between p-5 rounded-xl">
                             <div className="vs-metric-card-header">
-                                <span className="vs-metric-card-label">🏐 Gesto Detectado</span>
+                                <span className="vs-metric-card-label">Gesto Detectado</span>
                                 <span id="metricConfianzaGesto" className="vs-metric-pill-emerald">
                                     Confianza: {live.confianzaPct != null ? `${live.confianzaPct}%` : '--%'}
                                 </span>
@@ -435,7 +435,7 @@ export default function ModuloSuperiorLaboratorio({
                         {/* TARJETA PRINCIPAL 3: DIAGNÓSTICO DE POSTURA EN TIEMPO REAL */}
                         <div className="vs-metric-card-pro vs-card-posture-hero h-full flex flex-col justify-between p-5 rounded-xl">
                             <div className="vs-metric-card-header">
-                                <span className="vs-metric-card-label">🩺 Diagnóstico de Postura</span>
+                                <span className="vs-metric-card-label">Diagnóstico de Postura</span>
                                 <span className="vs-metric-pill-amber">Tiempo Real</span>
                             </div>
                             <div id="metricFaseActual" className={`vs-posture-status-title ${live.faseTone}`}>
@@ -445,7 +445,7 @@ export default function ModuloSuperiorLaboratorio({
                                 {live.faseDetalle}
                             </p>
                             <div className="vs-voice-coach-callout">
-                                <div className="vs-voice-coach-tag">🗣️ Coach Biomecánico</div>
+                                <div className="vs-voice-coach-tag">Coach Biomecánico</div>
                                 <p id="txtCoachVoiceLive" className="vs-voice-coach-quote">
                                     {fraseCoach}
                                 </p>

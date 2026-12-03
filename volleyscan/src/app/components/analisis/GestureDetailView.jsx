@@ -364,8 +364,8 @@ export default function GestureDetailView({
         const seq = Array.isArray(gesture.secuencia3D)
             ? gesture.secuencia3D
             : Array.isArray(gesture.secuencia_landmarks_3d)
-              ? gesture.secuencia_landmarks_3d
-              : [];
+            ? gesture.secuencia_landmarks_3d
+            : [];
         return {
             ...gesture,
             secuencia3D: seq,
@@ -669,8 +669,8 @@ export default function GestureDetailView({
                                                 ang.correccion.estado === "optimo"
                                                     ? 90
                                                     : ang.correccion.estado === "mejorable"
-                                                      ? 75
-                                                      : ang.correccion.estado === "corregir"
+                                                    ? 75
+                                                    : ang.correccion.estado === "corregir"
                                                         ? 55
                                                         : null,
                                             );

@@ -43,7 +43,7 @@ export default function ModuloCentralVisorFases({
                 <div className="vs-card-header">
                     <div>
                         <h2 className="vs-card-title">
-                            <span>⏱️</span> Línea de Tiempo de Sesión
+                            <span></span> Línea de Tiempo de Sesión
                             <span id="badgeTotalSaltos" className="badge-tag badge-cyan">
                                 {historialSesion.length}{' '}
                                 {historialSesion.length === 1 ? 'Repetición' : 'Repeticiones'}
@@ -56,7 +56,7 @@ export default function ModuloCentralVisorFases({
                     <div className="flex items-center gap-2">
                         {modoHistorico && (
                             <button type="button" id="btnVolverEnVivo" className="btn-live" onClick={onVolverAlDirecto}>
-                                <span className="live-pulse-dot" /> 🔴 Volver al Directo
+                                <span className="live-pulse-dot" />  Volver al Directo
                             </button>
                         )}
                         <span
@@ -71,7 +71,7 @@ export default function ModuloCentralVisorFases({
                 {alertaFatigaTecnica && (
                     <div id="alertaFatigaContainer" className="vs-fatiga-banner">
                         <div className="flex items-center gap-3">
-                            <span className="text-xl">⚠️</span>
+                            <span className="text-xl"></span>
                             <div>
                                 <div className="font-bold text-sm text-amber-300">
                                     Alerta de Fatiga Técnica Detectada
@@ -95,7 +95,7 @@ export default function ModuloCentralVisorFases({
                 <div id="timelineScrollContainer" className="vs-timeline-scroll">
                     {historialSesion.length === 0 ? (
                         <div id="timelineEmptyPlaceholder" className="vs-timeline-empty">
-                            <div className="text-2xl mb-1">🏐</div>
+                            <div className="text-2xl mb-1"></div>
                             <div className="text-xs text-slate-400">
                                 Sin repeticiones registradas aún en esta sesión. Ejecuta un remate, saque, bloqueo o recepción frente a la cámara.
                             </div>
@@ -139,7 +139,7 @@ export default function ModuloCentralVisorFases({
                 <div className="vs-card-header">
                     <div>
                         <h2 className="vs-card-title">
-                            <span>📸</span> Visor Cinemático de 4 Fases Biomecánicas
+                            <span></span> Visor Cinemático de 4 Fases Biomecánicas
                         </h2>
                         <p className="text-xs text-slate-400 mt-1">
                             Capturas sincronizadas y video replay en cámara lenta de la subsecuencia completa [t0 - 20 : t0 + 12].

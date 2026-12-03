@@ -42,7 +42,7 @@ export default function RepResultCard({ rep, numero, comparacion, onVerTecnica }
             onClick={() => setVisible(false)}
             aria-label="Cerrar resultado"
         >
-            ×
+            
         </button>
     );
 
@@ -109,7 +109,7 @@ export default function RepResultCard({ rep, numero, comparacion, onVerTecnica }
                             onClick={() => speakCoachFeedback(vozTexto)}
                             title="Escuchar feedback del Coach IA"
                         >
-                            🔊 Voz
+                            Voz
                         </button>
                     </div>
                     {signo && (
@@ -194,14 +194,14 @@ export default function RepResultCard({ rep, numero, comparacion, onVerTecnica }
             {(rep.claves || rep.ablacion || rep.videoReplayBase64) && onVerTecnica && (
                 <div className={styles.btnRow}>
                     <button type="button" className={styles.btnFoto} onClick={() => onVerTecnica('fases')}>
-                        🔬 Ver 4 Fases
+                        Ver 4 Fases
                     </button>
                     <button type="button" className={styles.btn3d} onClick={() => onVerTecnica('3d')}>
-                        🧊 Replay 3D
+                        Replay 3D
                     </button>
                     {(rep.ablacion || rep.videoReplayBase64) && (
                         <button type="button" className={styles.btn3d} onClick={() => onVerTecnica('ablacion')}>
-                            📊 Ablación
+                            Ablación
                         </button>
                     )}
                 </div>

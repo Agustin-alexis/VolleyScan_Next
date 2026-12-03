@@ -130,11 +130,11 @@ export default function GemeloDigital3D({
             const nextVal =
                 typeof patch === 'function'
                     ? patch({
-                          modo: baseModo,
-                          frameIdx: baseIdx,
-                          isPlaying: basePlay,
-                          followLive: baseFollow,
-                      })
+                        modo: baseModo,
+                        frameIdx: baseIdx,
+                        isPlaying: basePlay,
+                        followLive: baseFollow,
+                    })
                     : patch;
 
             return {
@@ -579,7 +579,7 @@ export default function GemeloDigital3D({
                         className={styles.modeTab}
                         onClick={() => actualizarCtrl({ modo: 'replay', isPlaying: true })}
                     >
-                        🎬 Secuencia {tieneReplay ? `${secuenciaReplay.length}f` : '33f'}
+                        Secuencia {tieneReplay ? `${secuenciaReplay.length}f` : '33f'}
                     </button>
                 </div>
             </header>
@@ -600,7 +600,7 @@ export default function GemeloDigital3D({
 
                 <div className={styles.hudTop}>
                     <span className={styles.badge3d}>
-                        🧊 Rotar 360° ({Math.round((orbit.yaw * 180) / Math.PI)}°)
+                        Rotar 360° ({Math.round((orbit.yaw * 180) / Math.PI)}°)
                     </span>
                     <span className={styles.framePill}>
                         {secuenciaActiva.length > 0
@@ -665,7 +665,7 @@ export default function GemeloDigital3D({
                                 className={`${styles.ctrlBtn} ${slowMotion ? styles.ctrlBtnActive : ''}`}
                                 onClick={() => setSlowMotion((s) => !s)}
                             >
-                                {slowMotion ? '🐢 0.5x' : '⚡ 1x'}
+                                {slowMotion ? ' 0.5x' : ' 1x'}
                             </button>
                         </>
                     ) : (

@@ -210,7 +210,7 @@ const INITIAL_LIVE = {
     tiempoVueloSeg: 0,
     velMunecaMs: 0,
     confianzaPct: null,
-    faseTitulo: '🔒 Calibrando Entorno (Posición \'T\')',
+    faseTitulo: ' Calibrando Entorno (Posición \'T\')',
     faseTone: 'text-yellow-400',
     faseDetalle: 'Mantén los brazos abiertos en \'T\' por 2 segundos',
     metricasInstantaneas: {},

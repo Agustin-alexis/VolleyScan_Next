@@ -104,7 +104,7 @@ export default function FasesBiomecanicasGrid({
             <header className={styles.topBar}>
                 <div className={styles.diagBlock}>
                     <div className={styles.badgesRow}>
-                        <span className={styles.gestureBadge}>🏐 {gestoTitulo}</span>
+                        <span className={styles.gestureBadge}> {gestoTitulo}</span>
                         <span className={styles.bufferBadge} data-online={Boolean(live?.backendConnected)}>
                             {live?.backendConnected ? `FastAPI :8001 · ${estadoBuffer}` : 'Modo Local MediaPipe'}
                         </span>
@@ -121,7 +121,7 @@ export default function FasesBiomecanicasGrid({
                             onClick={() => onSpeakCoach(lastValidRep)}
                             title="Escuchar diagnóstico del Coach IA"
                         >
-                            🔊 Voz Coach
+                            Voz Coach
                         </button>
                     )}
                     {lastValidRep && onOpenDetail && (
@@ -131,7 +131,7 @@ export default function FasesBiomecanicasGrid({
                             onClick={() => onOpenDetail('ablacion')}
                             title="Abrir Laboratorio de Ablación Científica (Método A/B/C) y Replay GIF"
                         >
-                            📊 Ablación &amp; GIF
+                            Ablación &amp; GIF
                         </button>
                     )}
                 </div>
@@ -156,8 +156,8 @@ export default function FasesBiomecanicasGrid({
                     const tone = infoEval
                         ? infoEval.estado
                         : infoVivo?.estado === 'Óptimo'
-                          ? 'Óptimo'
-                          : isLiveActive
+                        ? 'Óptimo'
+                        : isLiveActive
                             ? 'En curso'
                             : 'Monitoreando';
 
@@ -170,8 +170,8 @@ export default function FasesBiomecanicasGrid({
                         isLiveActive && infoVivo?.diagnostico
                             ? infoVivo.diagnostico
                             : infoEval?.diagnostico ||
-                              infoVivo?.diagnostico ||
-                              'Esperando detección en esta fase.';
+                            infoVivo?.diagnostico ||
+                            'Esperando detección en esta fase.';
 
                     const clickable = Boolean(lastValidRep?.fases4?.[def.key] && onSelectPhaseFrame);
 

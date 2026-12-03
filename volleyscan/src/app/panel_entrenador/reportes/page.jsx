@@ -8,6 +8,9 @@ import { obtenerReporteEntrenador } from "@/lib/reportes/api";
 import VistaPrevia from "./VistaPrevia";
 import { exportarCSV, exportarJSON, exportarPDF, fmtFecha } from "./exportar";
 import { FaCheck } from "react-icons/fa";
+import DetalleDeportista from "./DetalleDeportista";
+import Comparar from "./Comparar";
+import { isoLocal } from "./comparativasUtil";
 
 const TIPOS = [
     { id: "individual", label: "Individual" },
@@ -23,13 +26,11 @@ const CHECKS_BASE = {
     Recomendaciones: true,
 };
 
-function isoHoy(offsetDias = 0) {
-    const d = new Date();
-    d.setDate(d.getDate() + offsetDias);
-    return d.toISOString().slice(0, 10);
-}
+// Fecha local (toISOString daba el día siguiente en la noche de Colombia)
+const isoHoy = isoLocal;
 
 export default function Reportes() {
+    const [vista, setVista] = useState("reportes"); // "reportes" | "comparar"
     const [step, setStep] = useState(1);
     const [tipo, setTipo] = useState("individual");
     const [deportistas, setDeportistas] = useState([]);
@@ -136,7 +137,18 @@ export default function Reportes() {
         <main className="rep-main">
             <h2 className="page-title no-print">Reportes</h2>
 
-            <section className="stepper no-print">
+            <nav className="cmp-tabs no-print" role="tablist">
+                <button type="button" role="tab" aria-selected={vista === "reportes"} className={vista === "reportes" ? "on" : ""} onClick={() => setVista("reportes")}>
+                    Generar reporte
+                </button>
+                <button type="button" role="tab" aria-selected={vista === "comparar"} className={vista === "comparar" ? "on" : ""} onClick={() => setVista("comparar")}>
+                    Comparar
+                </button>
+            </nav>
+
+            {vista === "comparar" && <Comparar showToast={showToast} />}
+
+            {vista === "reportes" && <section className="stepper no-print">
                 {[["1", "Filtros"], ["2", "Vista previa"], ["3", "Exportar"]].map(([n, label], i) => (
                     <div key={n} style={{ display: "contents" }}>
                         <article
@@ -150,9 +162,9 @@ export default function Reportes() {
                         {i < 2 && <span className="step-arrow"><i className="fa-solid fa-chevron-right"></i></span>}
                     </div>
                 ))}
-            </section>
+            </section>}
 
-            {cargandoLista ? (
+            {vista === "reportes" && (cargandoLista ? (
                 <section className="panel rep-state">Cargando deportistas...</section>
             ) : errorLista ? (
                 <section className="panel rep-state rep-state--err">{errorLista}</section>
@@ -249,6 +261,9 @@ export default function Reportes() {
                                 error={errorRep}
                                 onReintentar={cargarReporte}
                             />
+                            {tipo === "individual" && reporte && !cargandoRep && atletaId && (
+                                <DetalleDeportista atletaId={Number(atletaId)} desde={desde} hasta={hasta} />
+                            )}
                             <section className="step-btns no-print">
                                 <button className="btn-sec" onClick={() => goStep(1)}><i className="fa-solid fa-arrow-left"></i> Volver</button>
                                 <button className="btn-pri" disabled={!reporte || cargandoRep} onClick={() => goStep(3)}>
@@ -283,6 +298,9 @@ export default function Reportes() {
                             {/* Vista imprimible oculta en pantalla durante paso 3, visible al imprimir PDF */}
                             <div className="print-only">
                                 <VistaPrevia reporte={reporte} checks={checks} cargando={false} error="" onReintentar={cargarReporte} />
+                                {tipo === "individual" && reporte && atletaId && (
+                                    <DetalleDeportista atletaId={Number(atletaId)} desde={desde} hasta={hasta} />
+                                )}
                             </div>
 
                             <section className="step-btns no-print">
@@ -294,7 +312,7 @@ export default function Reportes() {
                         </section>
                     )}
                 </>
-            )}
+            ))}
 
             <aside className={`toast no-print ${toast.show ? "show" : ""}`}>
                 <i className="fa-solid fa-circle-check" id="toastIcon"></i>

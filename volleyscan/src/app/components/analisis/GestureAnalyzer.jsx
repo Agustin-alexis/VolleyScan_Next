@@ -622,7 +622,7 @@ export default function GestureAnalyzer() {
 
             {asistente.toastMsg && (
                 <div className="vs-toast-notification" role="status" aria-live="polite">
-                    <span className="vs-toast-icon">☁️</span>
+                    <span className="vs-toast-icon"></span>
                     <span className="vs-toast-text">{asistente.toastMsg}</span>
                 </div>
             )}
