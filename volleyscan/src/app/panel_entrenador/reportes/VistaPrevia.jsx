@@ -1,5 +1,6 @@
 "use client";
 
+import { FaCircleCheck, FaCircleInfo, FaLock } from "react-icons/fa6";
 import { fmtEstado, fmtFecha, fmtPct, fmtValor, limpiarErrorNombre } from "./exportar";
 
 function Sparkline({ evolucion, w = 480, h = 76 }) {
@@ -83,7 +84,7 @@ export default function VistaPrevia({ reporte, checks, cargando, error, onReinte
 
                 {reporte.analisis_restringido && (
                     <aside className="rep-aviso rep-aviso--warn">
-                        <i className="fa-solid fa-lock"></i>
+                        <FaLock />
                         <span>
                             No comparte su análisis de IA (Rendimiento, Errores y Recomendaciones restringidos).
                             Se muestran Asistencia y Ejercicios.
@@ -93,7 +94,7 @@ export default function VistaPrevia({ reporte, checks, cargando, error, onReinte
 
                 {!reporte.analisis_restringido && reporte.excluidos > 0 && (
                     <aside className="rep-aviso">
-                        <i className="fa-solid fa-circle-info"></i>
+                        <FaCircleInfo />
                         <span>
                             {reporte.excluidos} {reporte.excluidos === 1 ? "deportista no comparte" : "deportistas no comparten"} su análisis de IA y sus métricas de rendimiento se omiten.
                         </span>
@@ -248,7 +249,7 @@ export default function VistaPrevia({ reporte, checks, cargando, error, onReinte
                             <div className="rep-list">
                                 {reporte.recomendaciones.map((r, idx) => (
                                     <p key={idx} className="rep-list-item">
-                                        <span><i className="fa-solid fa-circle-check" style={{ color: "var(--green)", marginRight: "8px" }}></i>{r.mensaje}</span>
+                                        <span><FaCircleCheck style={{ color: "var(--green)", marginRight: "8px" }} />{r.mensaje}</span>
                                     </p>
                                 ))}
                             </div>

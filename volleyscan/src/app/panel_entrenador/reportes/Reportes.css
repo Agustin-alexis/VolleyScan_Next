@@ -166,15 +166,45 @@ table.rep-table tr:last-child td { border-bottom:none; }
 
 @media print {
   @page { size: A4; margin: 14mm; }
-  html, body, body > div, main { height:auto !important; overflow:visible !important; background:#fff !important; color:#111 !important; }
-  .sidebar, .no-print, .stepper, .toast, aside, nav, button { display:none !important; }
-  .print-only { display:block !important; }
-  .rep-main { padding:0 !important; background:#fff !important; }
-  .panel, .fp-stat, .spark-wrap, .rep-list-item { background:#fff !important; color:#111 !important; border-color:#d1d5db !important; box-shadow:none !important; }
-  .rep-title-lg, .fp-stat-val, table.rep-table td { color:#111 !important; }
-  .rep-sub-lg, .fp-stat-key, .rep-muted, table.rep-table th { color:#4b5563 !important; background:#f3f4f6 !important; position:static !important; }
-  .rep-table-wrap--scroll { max-height:none !important; overflow:visible !important; }
-  .rep-aviso { background:#f8fafc !important; color:#111 !important; border-color:#cbd5e1 !important; }
+  html,
+  body,
+  body > div,
+  .panel-shell,
+  .panel-content,
+  main,
+  .rep-main {
+    display: block !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    width: 100% !important;
+    overflow: visible !important;
+    position: static !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .sidebar, .sb-toggle, .sb-overlay, .no-print, .stepper, .toast, aside, nav, button { display: none !important; }
+  .print-only { display: block !important; }
+  .rep-printable { display: block !important; visibility: visible !important; }
+  .panel, .fp-stat, .spark-wrap, .rep-list-item {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .rep-title-lg, .fp-stat-val, table.rep-table td { color: #0f172a !important; }
+  .rep-sub-lg, .fp-stat-key, .rep-muted, table.rep-table th {
+    color: #334155 !important;
+    background: #f1f5f9 !important;
+    position: static !important;
+  }
+  .rep-table-wrap, .rep-table-wrap--scroll { max-height: none !important; overflow: visible !important; }
+  .rep-aviso { background: #f8fafc !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
+  canvas, svg { max-width: 100% !important; break-inside: avoid; page-break-inside: avoid; }
 }
 
 /* Móvil */

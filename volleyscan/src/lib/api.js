@@ -8,16 +8,25 @@ export function getToken() {
 export function getUsuario() {
     if (typeof window === "undefined") return null;
     try {
-        return JSON.parse(localStorage.getItem("vs_usuario"));
+        const crudo =
+            localStorage.getItem("vs_usuario") ||
+            sessionStorage.getItem("vs_usuario");
+        return crudo ? JSON.parse(crudo) : null;
     } catch {
         return null;
     }
 }
 
-export function guardarSesion({ access, usuario }) {
+export function guardarSesion({ access, usuario, remember = true }) {
     if (typeof window === "undefined") return;
-    if (access) localStorage.setItem("vs_token", access);
-    if (usuario) localStorage.setItem("vs_usuario", JSON.stringify(usuario));
+    const destino = remember ? localStorage : sessionStorage;
+    const otro = remember ? sessionStorage : localStorage;
+
+    otro.removeItem("vs_token");
+    otro.removeItem("vs_usuario");
+
+    if (access) destino.setItem("vs_token", access);
+    if (usuario) destino.setItem("vs_usuario", JSON.stringify(usuario));
     window.dispatchEvent(new Event("usuario:cambio"));
 }
 
@@ -26,6 +35,7 @@ export function cerrarSesion() {
     localStorage.removeItem("vs_token");
     sessionStorage.removeItem("vs_token");
     localStorage.removeItem("vs_usuario");
+    sessionStorage.removeItem("vs_usuario");
     window.dispatchEvent(new Event("usuario:cambio"));
 }
 export class ApiError extends Error {
@@ -74,10 +84,14 @@ export function urlFoto(ruta) {
 }
 
 export function actualizarUsuario(parcial) {
-
     if (!parcial || typeof window === "undefined") return;
     const actual = getUsuario() ?? {};
-    localStorage.setItem("vs_usuario", JSON.stringify({ ...actual, ...parcial }));
+    const usaSession =
+        !localStorage.getItem("vs_token") &&
+        (Boolean(sessionStorage.getItem("vs_token")) ||
+            Boolean(sessionStorage.getItem("vs_usuario")));
+    const destino = usaSession ? sessionStorage : localStorage;
+    destino.setItem("vs_usuario", JSON.stringify({ ...actual, ...parcial }));
     window.dispatchEvent(new Event("usuario:cambio"));
 }
 

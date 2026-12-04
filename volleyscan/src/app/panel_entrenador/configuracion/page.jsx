@@ -9,7 +9,6 @@ import SeccionSeguridad from './SeccionSeguridad';
 
 const DEFAULTS = {
   unidad_medida: 'metric',
-  idioma: 'es',
   calidad_video: 'alta',
   guardar_videos: true,
   notif_sesion: true,

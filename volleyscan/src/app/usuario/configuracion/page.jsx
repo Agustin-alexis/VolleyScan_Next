@@ -25,7 +25,7 @@ import SeccionAyuda from "./_components/SeccionAyuda";
 
 /* Columnas que existen en la tabla `configuracion` */
 const CAMPOS = [
-    "unidad_medida", "idioma", "tema", "calidad_video", "guardar_videos",
+    "unidad_medida", "tema", "calidad_video", "guardar_videos",
     "notif_sesion", "notif_analisis", "notif_contenido",
     "compartir_progreso", "permitir_comentarios", "visibilidad_analisis",
 ];

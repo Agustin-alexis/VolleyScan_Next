@@ -268,9 +268,9 @@ export default function Dashboard() {
                         {/* 1. Gráfica de efectividad en últimos partidos */}
                         <article className={styles.panel}>
                             <h3 className={styles['panel-title']}>Efectividad en últimos partidos (% Sets)</h3>
-                            <section className={styles['chart-container']}>
+                            <div className={styles['chart-container']}>
                                 <canvas ref={chartRef} id="performanceChart" className={styles.performanceChart}></canvas>
-                            </section>
+                            </div>
                         </article>
 
                         {/* 2. Últimos partidos registrados */}
@@ -335,9 +335,9 @@ export default function Dashboard() {
                                                 <div className={styles['activity-action']}>
                                                     {ev.tipo_evento} {ev.ubicacion ? `• ${ev.ubicacion}` : ''}
                                                 </div>
-                                            </div>
-                                            <div className={styles['activity-time']}>
-                                                {ev.fecha} ({String(ev.hora_inicio).slice(0, 5)})
+                                                <div className={styles['activity-time']}>
+                                                    {ev.fecha} ({String(ev.hora_inicio).slice(0, 5)})
+                                                </div>
                                             </div>
                                         </div>
                                     ))

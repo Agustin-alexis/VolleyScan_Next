@@ -32,15 +32,6 @@ export default function SeccionGeneral({
                             { value: "imperial", label: "Imperial (lb, ft)" },
                         ]} />
 
-                    <SettingSelect label="Idioma" id="idioma"
-                        value={config.idioma}
-                        onChange={(v) => cambiar("idioma", v)}
-                        options={[
-                            { value: "es", label: "Español" },
-                            { value: "en", label: "English" },
-                            { value: "pt", label: "Português" },
-                        ]} />
-
                     <SettingSelect label="Calidad de video para análisis" id="calidadVideo"
                         value={config.calidad_video}
                         onChange={(v) => cambiar("calidad_video", v)}

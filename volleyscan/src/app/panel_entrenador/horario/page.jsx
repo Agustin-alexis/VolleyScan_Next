@@ -7,6 +7,24 @@ import Link from 'next/link';
 import { listarEquipos } from '@/lib/equipos/api';
 import { asistenciaDeEvento, borrarEvento, crearEvento, editarEvento, fechaISO, guardarAsistencia, listarEventos, mensajeDeError } from '@/lib/horario/api';
 import { listarDeportistas } from '@/lib/vinculos/api';
+import { FaChevronCircleLeft, FaChevronLeft, FaPlus } from 'react-icons/fa';
+import {
+    FaCalendarDay,
+    FaCalendarPlus,
+    FaCheck,
+    FaChevronDown,
+    FaChevronRight,
+    FaCircleCheck,
+    FaClipboardCheck,
+    FaClipboardUser,
+    FaCommentDots,
+    FaFutbol,
+    FaPen,
+    FaTrash,
+    FaTrophy,
+    FaUsers,
+    FaXmark,
+} from 'react-icons/fa6';
 
 const HOURS = Array.from({ length: 18 }, (_, i) => i + 6); // 6-23
 const DAY_NAMES = ['LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB', 'DOM'];
@@ -15,11 +33,11 @@ const MONTH_SHORT = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Se
 
 // Clave de la base de datos → nombre en pantalla e ícono
 const TIPOS = [
-    { v: 'entrenamiento', t: 'Entrenamiento', icon: 'fa-futbol' },
-    { v: 'partido', t: 'Competencia', icon: 'fa-trophy' },
-    { v: 'evaluacion', t: 'Evaluación', icon: 'fa-clipboard-check' },
-    { v: 'reunion', t: 'Reunión', icon: 'fa-users' },
-    { v: 'otro', t: 'Otro', icon: 'fa-calendar-day' },
+    { v: 'entrenamiento', t: 'Entrenamiento', icon: FaFutbol },
+    { v: 'partido', t: 'Competencia', icon: FaTrophy },
+    { v: 'evaluacion', t: 'Evaluación', icon: FaClipboardCheck },
+    { v: 'reunion', t: 'Reunión', icon: FaUsers },
+    { v: 'otro', t: 'Otro', icon: FaCalendarDay },
 ];
 const TIPO = Object.fromEntries(TIPOS.map((t) => [t.v, t]));
 const ESTADOS = [
@@ -344,372 +362,375 @@ export default function Horario() {
 
     return (
         <>
-                <main className="hor-main">
-            <section className="main">
-                <h2 className="page-section-label">Calendario / Horario</h2>
+            <main className="hor-main">
+                <section className="main">
+                    <h2 className="page-section-label">Calendario / Horario</h2>
 
-                {errorCarga && (
-                    <div className="hor-estado mal" role="alert">
-                        {errorCarga} <button onClick={refrescar}>Reintentar</button>
-                    </div>
-                )}
-                {cargando && !errorCarga && <div className="hor-estado" role="status"><span className="hor-pulso" />Cargando horario…</div>}
+                    {errorCarga && (
+                        <div className="hor-estado mal" role="alert">
+                            {errorCarga} <button onClick={refrescar}>Reintentar</button>
+                        </div>
+                    )}
+                    {cargando && !errorCarga && <div className="hor-estado" role="status"><span className="hor-pulso" />Cargando horario…</div>}
 
-                <section className="cal-layout">
+                    <section className="cal-layout">
 
-                    {/* Calendar */}
-                    <article className="cal-area">
-                        <header className="cal-controls">
-                            <section className="ctrl-left">
-                                <button className="ctrl-btn" aria-label="Anterior" onClick={() => { const d = new Date(currentDate); view === 'semana' ? d.setDate(d.getDate() - 7) : d.setMonth(d.getMonth() - 1); setCurrentDate(d); }}>
-                                    <i className="fa-solid fa-chevron-left"></i>
-                                </button>
-                                <button className="ctrl-btn" aria-label="Siguiente" onClick={() => { const d = new Date(currentDate); view === 'semana' ? d.setDate(d.getDate() + 7) : d.setMonth(d.getMonth() + 1); setCurrentDate(d); }}>
-                                    <i className="fa-solid fa-chevron-right"></i>
-                                </button>
-                                <button className="ctrl-pill" onClick={() => setCurrentDate(new Date())}>Hoy</button>
-                            </section>
-                            <section className="ctrl-center">
-                                <button className="month-label" onClick={() => { setMpYear(currentDate.getFullYear()); setMonthPicker(true); }}>
-                                    {MONTH_NAMES[currentDate.getMonth()]} {currentDate.getFullYear()} <i className="fa-solid fa-chevron-down" style={{ fontSize: '11px' }}></i>
-                                </button>
-                            </section>
-                            <section className="ctrl-right">
-                                <button className={`view-btn ${view === 'semana' ? 'active' : ''}`} onClick={() => setView('semana')}>Semana</button>
-                                <button className={`view-btn ${view === 'mes' ? 'active' : ''}`} onClick={() => setView('mes')}>Mes</button>
-                            </section>
-                        </header>
-
-                        <section className="cal-grid-wrap">
-                            {/* SEMANA */}
-                            {view === 'semana' && (
-                                <section className="cal-view">
-                                    <aside className="time-col">
-                                        <div style={{ height: '44px' }}></div>
-                                        {HOURS.map(h => <div key={h} className="time-slot">{String(h).padStart(2, '0')}:00</div>)}
-                                    </aside>
-                                    <section className="days-grid">
-                                        <div className="days-header" style={{ gridTemplateColumns: 'repeat(7,1fr)' }}>
-                                            {weekDays.map((d, i) => (
-                                                <div key={i} className={`day-header-cell ${isSameDay(d, new Date()) ? 'today' : ''}`}>
-                                                    <span className="day-name">{DAY_NAMES[i]}</span>
-                                                    <span className="day-num">{d.getDate()} {MONTH_SHORT[d.getMonth()]}</span>
-                                                </div>
-                                            ))}
-                                        </div>
-                                        <div className="days-body">
-                                            {HOURS.map(hour => (
-                                                <div key={hour} className="hour-row" style={{ gridTemplateColumns: 'repeat(7,1fr)' }}>
-                                                    {weekDays.map((day, col) => {
-                                                        const dayEvs = getEventsForDay(day).filter(ev => filaDe(ev) === hour);
-                                                        return (
-                                                            <div key={col} className="hour-cell" onClick={() => openNew(day, hour)}>
-                                                                {dayEvs.map(ev => {
-                                                                    const dur = (ev.end - ev.start) / 3600000;
-                                                                    const mismaFila = ev.start.getHours() === hour;
-                                                                    return (
-                                                                        <div key={ev.id} className={`event-block ${claseTipo(ev.tipo)} ${claseEstado(ev.estado)}`}
-                                                                            style={{ height: `${Math.max(dur * 56, 42)}px`, top: `${mismaFila ? (ev.start.getMinutes() / 60) * 56 : 0}px` }}
-                                                                            onClick={e => { e.stopPropagation(); openEdit(ev.id); }}>
-                                                                            <div className="ev-title">{ev.title}</div>
-                                                                            <div className="ev-time">{fmtTime(ev.start)} - {fmtTime(ev.end)}</div>
-                                                                            {ev.place && <div className="ev-place">{ev.place}</div>}
-                                                                            {paraQuien(ev) && <div className="ev-team">{paraQuien(ev)}</div>}
-                                                                            {ev.marcados > 0 && <div className="ev-lista">✓ Lista · {ev.marcados}</div>}
-                                                                        </div>
-                                                                    );
-                                                                })}
-                                                            </div>
-                                                        );
-                                                    })}
-                                                </div>
-                                            ))}
-                                        </div>
-                                    </section>
+                        {/* Calendar */}
+                        <article className="cal-area">
+                            <header className="cal-controls">
+                                <section className="ctrl-left">
+                                    <button className="ctrl-btn" aria-label="Anterior" onClick={() => { const d = new Date(currentDate); view === 'semana' ? d.setDate(d.getDate() - 7) : d.setMonth(d.getMonth() - 1); setCurrentDate(d); }}>
+                                        <FaChevronLeft className="fa-solid" />
+                                    </button>
+                                    <button className="ctrl-btn" aria-label="Siguiente" onClick={() => { const d = new Date(currentDate); view === 'semana' ? d.setDate(d.getDate() + 7) : d.setMonth(d.getMonth() + 1); setCurrentDate(d); }}>
+                                        <FaChevronRight className="fa-solid" />
+                                    </button>
+                                    <button className="ctrl-pill" onClick={() => setCurrentDate(new Date())}>Hoy</button>
                                 </section>
-                            )}
+                                <section className="ctrl-center">
+                                    <button className="month-label" onClick={() => { setMpYear(currentDate.getFullYear()); setMonthPicker(true); }}>
+                                        {MONTH_NAMES[currentDate.getMonth()]} {currentDate.getFullYear()} <FaChevronDown className="fa-solid" style={{ fontSize: '11px' }} />
+                                    </button>
+                                </section>
+                                <section className="ctrl-right">
+                                    <button className={`view-btn ${view === 'semana' ? 'active' : ''}`} onClick={() => setView('semana')}>Semana</button>
+                                    <button className={`view-btn ${view === 'mes' ? 'active' : ''}`} onClick={() => setView('mes')}>Mes</button>
+                                </section>
+                            </header>
 
-                            {/* MES */}
-                            {view === 'mes' && (
-                                <section className="cal-view">
-                                    <section className="month-grid">
-                                        <div className="month-header-row">
-                                            {DAY_NAMES.map(d => <div key={d} className="month-header-cell">{d}</div>)}
-                                        </div>
-                                        <div className="month-days-grid">
-                                            {getMonthGrid().map(({ date, isCurrentMonth }, i) => {
-                                                const delDia = getEventsForDay(date);
-                                                return (
-                                                    <div key={i} className={`month-day ${isSameDay(date, new Date()) ? 'today' : ''} ${!isCurrentMonth ? 'other-month' : ''}`} onClick={() => openNew(date)}>
-                                                        <span className="month-day-num">{date.getDate()}</span>
-                                                        {delDia.slice(0, 3).map(ev => (
-                                                            <div key={ev.id} className={`month-ev-dot ${claseTipo(ev.tipo)} ${claseEstado(ev.estado)}`} onClick={e => { e.stopPropagation(); openEdit(ev.id); }}>
-                                                                {fmtTime(ev.start)} {ev.title.slice(0, 12)}{ev.title.length > 12 ? '...' : ''}
-                                                            </div>
-                                                        ))}
-                                                        {delDia.length > 3 && <div className="muted" style={{ fontSize: 10, color: 'var(--t2)' }}>+{delDia.length - 3} más</div>}
+                            <section className="cal-grid-wrap">
+                                {/* SEMANA */}
+                                {view === 'semana' && (
+                                    <section className="cal-view">
+                                        <aside className="time-col">
+                                            <div style={{ height: '44px' }}></div>
+                                            {HOURS.map(h => <div key={h} className="time-slot">{String(h).padStart(2, '0')}:00</div>)}
+                                        </aside>
+                                        <section className="days-grid">
+                                            <div className="days-header" style={{ gridTemplateColumns: 'repeat(7,1fr)' }}>
+                                                {weekDays.map((d, i) => (
+                                                    <div key={i} className={`day-header-cell ${isSameDay(d, new Date()) ? 'today' : ''}`}>
+                                                        <span className="day-name">{DAY_NAMES[i]}</span>
+                                                        <span className="day-num">{d.getDate()} {MONTH_SHORT[d.getMonth()]}</span>
                                                     </div>
+                                                ))}
+                                            </div>
+                                            <div className="days-body">
+                                                {HOURS.map(hour => (
+                                                    <div key={hour} className="hour-row" style={{ gridTemplateColumns: 'repeat(7,1fr)' }}>
+                                                        {weekDays.map((day, col) => {
+                                                            const dayEvs = getEventsForDay(day).filter(ev => filaDe(ev) === hour);
+                                                            return (
+                                                                <div key={col} className="hour-cell" onClick={() => openNew(day, hour)}>
+                                                                    {dayEvs.map(ev => {
+                                                                        const dur = (ev.end - ev.start) / 3600000;
+                                                                        const mismaFila = ev.start.getHours() === hour;
+                                                                        return (
+                                                                            <div key={ev.id} className={`event-block ${claseTipo(ev.tipo)} ${claseEstado(ev.estado)}`}
+                                                                                style={{ height: `${Math.max(dur * 56, 42)}px`, top: `${mismaFila ? (ev.start.getMinutes() / 60) * 56 : 0}px` }}
+                                                                                onClick={e => { e.stopPropagation(); openEdit(ev.id); }}>
+                                                                                <div className="ev-title">{ev.title}</div>
+                                                                                <div className="ev-time">{fmtTime(ev.start)} - {fmtTime(ev.end)}</div>
+                                                                                {ev.place && <div className="ev-place">{ev.place}</div>}
+                                                                                {paraQuien(ev) && <div className="ev-team">{paraQuien(ev)}</div>}
+                                                                                {ev.marcados > 0 && <div className="ev-lista">✓ Lista · {ev.marcados}</div>}
+                                                                            </div>
+                                                                        );
+                                                                    })}
+                                                                </div>
+                                                            );
+                                                        })}
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </section>
+                                    </section>
+                                )}
+
+                                {/* MES */}
+                                {view === 'mes' && (
+                                    <section className="cal-view">
+                                        <section className="month-grid">
+                                            <div className="month-header-row">
+                                                {DAY_NAMES.map(d => <div key={d} className="month-header-cell">{d}</div>)}
+                                            </div>
+                                            <div className="month-days-grid">
+                                                {getMonthGrid().map(({ date, isCurrentMonth }, i) => {
+                                                    const delDia = getEventsForDay(date);
+                                                    return (
+                                                        <div key={i} className={`month-day ${isSameDay(date, new Date()) ? 'today' : ''} ${!isCurrentMonth ? 'other-month' : ''}`} onClick={() => openNew(date)}>
+                                                            <span className="month-day-num">{date.getDate()}</span>
+                                                            {delDia.slice(0, 3).map(ev => (
+                                                                <div key={ev.id} className={`month-ev-dot ${claseTipo(ev.tipo)} ${claseEstado(ev.estado)}`} onClick={e => { e.stopPropagation(); openEdit(ev.id); }}>
+                                                                    {fmtTime(ev.start)} {ev.title.slice(0, 12)}{ev.title.length > 12 ? '...' : ''}
+                                                                </div>
+                                                            ))}
+                                                            {delDia.length > 3 && <div className="muted" style={{ fontSize: 10, color: 'var(--t2)' }}>+{delDia.length - 3} más</div>}
+                                                        </div>
+                                                    );
+                                                })}
+                                            </div>
+                                        </section>
+                                    </section>
+                                )}
+                            </section>
+                        </article>
+
+                        {/* Sidebar panel */}
+                        <aside className="events-panel">
+                            <h3 className="ep-title">Próximos eventos</h3>
+                            <section className="ep-list">
+                                {futureEvents.length === 0
+                                    ? <div style={{ textAlign: 'center', color: 'var(--t3)', padding: '20px', fontSize: '12px' }}>No hay eventos próximos</div>
+                                    : futureEvents.map(ev => {
+                                        const TipoIcon = (TIPO[ev.tipo] ?? TIPO.otro).icon;
+                                        return (
+                                        <div key={ev.id} className={`ep-item ${claseEstado(ev.estado)}`} onClick={() => openEdit(ev.id)}>
+                                            <div className={`ep-dot ${claseTipo(ev.tipo)}`}>
+                                                <TipoIcon style={{ fontSize: '11px' }} />
+                                            </div>
+                                            <div style={{ flex: 1, minWidth: 0 }}>
+                                                <div className="ep-name">{ev.title}</div>
+                                                <div className="ep-when">{ev.start.getDate()} {MONTH_SHORT[ev.start.getMonth()]} • {fmtTime(ev.start)}</div>
+                                                {ev.place && <div className="ep-place">{ev.place}</div>}
+                                                {paraQuien(ev) && <div className="ep-place">{paraQuien(ev)}</div>}
+                                            </div>
+                                        </div>
+                                        );
+                                    })
+                                }
+                            </section>
+                            <button className="btn-nuevo" onClick={() => openNew()}>
+                                <FaPlus className="fa-solid" /> Nuevo evento
+                            </button>
+                        </aside>
+                    </section>
+                </section>
+
+                {/* Month Picker */}
+                {monthPicker && (
+                    <aside className="overlay open" onClick={() => setMonthPicker(false)}>
+                        <article className="modal modal-sm" onClick={e => e.stopPropagation()}>
+                            <header className="modal-head">
+                                <h4 className="modal-title">Seleccionar mes</h4>
+                                <button className="modal-close" onClick={() => setMonthPicker(false)}><FaXmark className="fa-solid" /></button>
+                            </header>
+                            <section className="month-picker-grid">
+                                {MONTH_NAMES.map((mn, idx) => (
+                                    <div key={idx} className={`mp-month ${currentDate.getMonth() === idx && currentDate.getFullYear() === mpYear ? 'selected' : ''}`}
+                                        onClick={() => { setCurrentDate(new Date(mpYear, idx, 1)); setMonthPicker(false); }}>
+                                        {mn.slice(0, 3)}
+                                    </div>
+                                ))}
+                            </section>
+                            <footer style={{ marginTop: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px' }}>
+                                <button className="ctrl-btn" onClick={() => setMpYear(y => y - 1)}><FaChevronCircleLeft className="fa-solid" /></button>
+                                <span style={{ fontSize: '14px', fontWeight: '700', color: 'var(--t1)' }}>{mpYear}</span>
+                                <button className="ctrl-btn" onClick={() => setMpYear(y => y + 1)}><FaChevronRight className="fa-solid" /></button>
+                            </footer>
+                        </article>
+                    </aside>
+                )}
+
+                {/* Event Modal */}
+                {modal && (
+                    <aside className="overlay open" onClick={e => e.target === e.currentTarget && setModal(false)}>
+                        <article className="modal" onClick={e => e.stopPropagation()}>
+                            <header className="modal-head">
+                                <h4 className="modal-title">
+                                    {editingId ? <FaPen /> : <FaCalendarPlus />} {editingId ? 'Editar evento' : 'Nuevo evento'}
+                                </h4>
+                                <button className="modal-close" onClick={() => setModal(false)}><FaXmark className="fa-solid" /></button>
+                            </header>
+                            <div className="form-grid">
+                                <label className="field form-full">
+                                    <span className="field-label">Nombre del evento</span>
+                                    <input className="field-inp" value={form.title} maxLength={150} onChange={e => setForm(f => ({ ...f, title: e.target.value }))} placeholder="Ej. Entrenamiento técnico" />
+                                </label>
+                                <label className="field form-full">
+                                    <span className="field-label">Para</span>
+                                    <select className="field-sel" value={form.para} onChange={e => setForm(f => ({ ...f, para: e.target.value }))}>
+                                        {equipos.length > 0 && (
+                                            <optgroup label="Equipos">
+                                                {equipos.map(eq => <option key={eq.id} value={`equipo:${eq.id}`}>{eq.nombre}</option>)}
+                                            </optgroup>
+                                        )}
+                                        {(deportistas.length > 0 || form.citados.length > 0) && <option value="deportistas">Deportistas elegidos (uno o varios)</option>}
+                                        <option value="personal">Solo para mí</option>
+                                    </select>
+                                    <span className="field-hint">{avisoPara}</span>
+                                </label>
+                                {form.para === 'deportistas' && (
+                                    <div className="field form-full cit">
+                                        <span className="field-label">Citar a <b className="cit-n">{nCit}</b></span>
+                                        {nCit > 0 && (
+                                            <ul className="cit-chips" aria-label="Deportistas citados">
+                                                {form.citados.map((c) => (
+                                                    <li key={c.id} className="cit-chip">
+                                                        <span className="cit-av">{iniciales(c.nombre)}</span>
+                                                        <span className="cit-nom">{c.nombre}</span>
+                                                        <button type="button" aria-label={`Quitar a ${c.nombre}`} onClick={() => setForm((f) => ({ ...f, citados: f.citados.filter((x) => x.id !== c.id) }))}>
+                                                            <FaXmark />
+                                                        </button>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        )}
+                                        <div className="cit-barra">
+                                            <input className="field-inp" type="search" value={busqueda} onChange={(e) => setBusqueda(e.target.value)} placeholder="Buscar deportista…" aria-label="Buscar deportista" />
+                                            <button type="button" className="cit-todos" onClick={marcarVisibles} disabled={visibles.length === 0}>
+                                                {todosVisiblesMarcados ? 'Quitar a todos' : q ? 'Marcar los encontrados' : 'Marcar a todos'}
+                                            </button>
+                                        </div>
+                                        <ul className="cit-lista" role="listbox" aria-multiselectable="true" aria-label="Tus deportistas">
+                                            {visibles.length === 0 && <li className="cit-vacio">{deportistas.length === 0 ? 'Aún no tienes deportistas vinculados.' : 'Nadie coincide con la búsqueda.'}</li>}
+                                            {visibles.map((d) => {
+                                                const on = citadosIds.has(d.id);
+                                                return (
+                                                    <li key={d.id} role="option" aria-selected={on}>
+                                                        <button type="button" className={`cit-fila ${on ? 'on' : ''}`} onClick={() => alternarCitado(d)}>
+                                                            <span className="cit-check">{on && <FaCheck />}</span>
+                                                            <span className="cit-av">{iniciales(nombreDe(d))}</span>
+                                                            <span className="cit-nom">{nombreDe(d)}</span>
+                                                            {d.posicion && <small>{d.posicion}</small>}
+                                                        </button>
+                                                    </li>
                                                 );
                                             })}
-                                        </div>
-                                    </section>
-                                </section>
-                            )}
-                        </section>
-                    </article>
-
-                    {/* Sidebar panel */}
-                    <aside className="events-panel">
-                        <h3 className="ep-title">Próximos eventos</h3>
-                        <section className="ep-list">
-                            {futureEvents.length === 0
-                                ? <div style={{ textAlign: 'center', color: 'var(--t3)', padding: '20px', fontSize: '12px' }}>No hay eventos próximos</div>
-                                : futureEvents.map(ev => (
-                                    <div key={ev.id} className={`ep-item ${claseEstado(ev.estado)}`} onClick={() => openEdit(ev.id)}>
-                                        <div className={`ep-dot ${claseTipo(ev.tipo)}`}>
-                                            <i className={`fa-solid ${(TIPO[ev.tipo] ?? TIPO.otro).icon}`} style={{ fontSize: '11px' }}></i>
-                                        </div>
-                                        <div style={{ flex: 1, minWidth: 0 }}>
-                                            <div className="ep-name">{ev.title}</div>
-                                            <div className="ep-when">{ev.start.getDate()} {MONTH_SHORT[ev.start.getMonth()]} • {fmtTime(ev.start)}</div>
-                                            {ev.place && <div className="ep-place">{ev.place}</div>}
-                                            {paraQuien(ev) && <div className="ep-place">{paraQuien(ev)}</div>}
-                                        </div>
-                                    </div>
-                                ))
-                            }
-                        </section>
-                        <button className="btn-nuevo" onClick={() => openNew()}>
-                            <i className="fa-solid fa-plus"></i> Nuevo evento
-                        </button>
-                    </aside>
-                </section>
-            </section>
-
-            {/* Month Picker */}
-            {monthPicker && (
-                <aside className="overlay open" onClick={() => setMonthPicker(false)}>
-                    <article className="modal modal-sm" onClick={e => e.stopPropagation()}>
-                        <header className="modal-head">
-                            <h4 className="modal-title">Seleccionar mes</h4>
-                            <button className="modal-close" onClick={() => setMonthPicker(false)}><i className="fa-solid fa-xmark"></i></button>
-                        </header>
-                        <section className="month-picker-grid">
-                            {MONTH_NAMES.map((mn, idx) => (
-                                <div key={idx} className={`mp-month ${currentDate.getMonth() === idx && currentDate.getFullYear() === mpYear ? 'selected' : ''}`}
-                                    onClick={() => { setCurrentDate(new Date(mpYear, idx, 1)); setMonthPicker(false); }}>
-                                    {mn.slice(0, 3)}
-                                </div>
-                            ))}
-                        </section>
-                        <footer style={{ marginTop: '14px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px' }}>
-                            <button className="ctrl-btn" onClick={() => setMpYear(y => y - 1)}><i className="fa-solid fa-chevron-left"></i></button>
-                            <span style={{ fontSize: '14px', fontWeight: '700', color: 'var(--t1)' }}>{mpYear}</span>
-                            <button className="ctrl-btn" onClick={() => setMpYear(y => y + 1)}><i className="fa-solid fa-chevron-right"></i></button>
-                        </footer>
-                    </article>
-                </aside>
-            )}
-
-            {/* Event Modal */}
-            {modal && (
-                <aside className="overlay open" onClick={e => e.target === e.currentTarget && setModal(false)}>
-                    <article className="modal" onClick={e => e.stopPropagation()}>
-                        <header className="modal-head">
-                            <h4 className="modal-title">
-                                <i className={`fa-solid ${editingId ? 'fa-pen' : 'fa-calendar-plus'}`}></i> {editingId ? 'Editar evento' : 'Nuevo evento'}
-                            </h4>
-                            <button className="modal-close" onClick={() => setModal(false)}><i className="fa-solid fa-xmark"></i></button>
-                        </header>
-                        <div className="form-grid">
-                            <label className="field form-full">
-                                <span className="field-label">Nombre del evento</span>
-                                <input className="field-inp" value={form.title} maxLength={150} onChange={e => setForm(f => ({ ...f, title: e.target.value }))} placeholder="Ej. Entrenamiento técnico" />
-                            </label>
-                            <label className="field form-full">
-                                <span className="field-label">Para</span>
-                                <select className="field-sel" value={form.para} onChange={e => setForm(f => ({ ...f, para: e.target.value }))}>
-                                    {equipos.length > 0 && (
-                                        <optgroup label="Equipos">
-                                            {equipos.map(eq => <option key={eq.id} value={`equipo:${eq.id}`}>{eq.nombre}</option>)}
-                                        </optgroup>
-                                    )}
-                                    {(deportistas.length > 0 || form.citados.length > 0) && <option value="deportistas">Deportistas elegidos (uno o varios)</option>}
-                                    <option value="personal">Solo para mí</option>
-                                </select>
-                                <span className="field-hint">{avisoPara}</span>
-                            </label>
-                            {form.para === 'deportistas' && (
-                                <div className="field form-full cit">
-                                    <span className="field-label">Citar a <b className="cit-n">{nCit}</b></span>
-                                    {nCit > 0 && (
-                                        <ul className="cit-chips" aria-label="Deportistas citados">
-                                            {form.citados.map((c) => (
-                                                <li key={c.id} className="cit-chip">
-                                                    <span className="cit-av">{iniciales(c.nombre)}</span>
-                                                    <span className="cit-nom">{c.nombre}</span>
-                                                    <button type="button" aria-label={`Quitar a ${c.nombre}`} onClick={() => setForm((f) => ({ ...f, citados: f.citados.filter((x) => x.id !== c.id) }))}>
-                                                        <i className="fa-solid fa-xmark"></i>
-                                                    </button>
-                                                </li>
-                                            ))}
                                         </ul>
-                                    )}
-                                    <div className="cit-barra">
-                                        <input className="field-inp" type="search" value={busqueda} onChange={(e) => setBusqueda(e.target.value)} placeholder="Buscar deportista…" aria-label="Buscar deportista" />
-                                        <button type="button" className="cit-todos" onClick={marcarVisibles} disabled={visibles.length === 0}>
-                                            {todosVisiblesMarcados ? 'Quitar a todos' : q ? 'Marcar los encontrados' : 'Marcar a todos'}
-                                        </button>
                                     </div>
-                                    <ul className="cit-lista" role="listbox" aria-multiselectable="true" aria-label="Tus deportistas">
-                                        {visibles.length === 0 && <li className="cit-vacio">{deportistas.length === 0 ? 'Aún no tienes deportistas vinculados.' : 'Nadie coincide con la búsqueda.'}</li>}
-                                        {visibles.map((d) => {
-                                            const on = citadosIds.has(d.id);
+                                )}
+                                <label className="field">
+                                    <span className="field-label">Tipo</span>
+                                    <select className="field-sel" value={form.tipo} onChange={e => setForm(f => ({ ...f, tipo: e.target.value }))}>
+                                        {TIPOS.map(o => <option key={o.v} value={o.v}>{o.t}</option>)}
+                                    </select>
+                                </label>
+                                <label className="field">
+                                    <span className="field-label">Lugar</span>
+                                    <input className="field-inp" value={form.place} maxLength={150} onChange={e => setForm(f => ({ ...f, place: e.target.value }))} placeholder="Cancha 1…" />
+                                </label>
+                                <label className="field">
+                                    <span className="field-label">Fecha</span>
+                                    <input className="field-inp" type="date" value={form.fecha} onChange={e => setForm(f => ({ ...f, fecha: e.target.value }))} />
+                                </label>
+                                <label className="field">
+                                    <span className="field-label">Hora inicio</span>
+                                    <input className="field-inp" type="time" value={form.horaI} onChange={e => setForm(f => ({ ...f, horaI: e.target.value }))} />
+                                </label>
+                                <label className="field">
+                                    <span className="field-label">Hora fin</span>
+                                    <input className="field-inp" type="time" value={form.horaF} onChange={e => setForm(f => ({ ...f, horaF: e.target.value }))} />
+                                </label>
+                                {editingId && (
+                                    <label className="field">
+                                        <span className="field-label">Estado</span>
+                                        <select className="field-sel" value={form.estado} onChange={e => setForm(f => ({ ...f, estado: e.target.value }))}>
+                                            {ESTADOS.map(o => <option key={o.v} value={o.v}>{o.t}</option>)}
+                                        </select>
+                                    </label>
+                                )}
+                                <label className="field form-full">
+                                    <span className="field-label">Indicaciones</span>
+                                    <textarea className="field-ta" rows="3" maxLength={2000} value={form.notes} onChange={e => setForm(f => ({ ...f, notes: e.target.value }))} placeholder="Qué llevar, qué se va a trabajar, punto de encuentro… (los deportistas lo ven)"></textarea>
+                                </label>
+                            </div>
+                            <footer className="modal-foot">
+                                {editingId && <button className="btn-danger-sm" disabled={guardando} onClick={deleteEvent}><FaTrash /> Eliminar</button>}
+                                {editingId && events.concat(proximos).find(e => e.id === editingId)?.conLista && form.estado !== 'cancelado' && (
+                                    <button className="btn-ghost" disabled={guardando} onClick={abrirAsistencia}>
+                                        <FaClipboardUser /> Asistencia
+                                    </button>
+                                )}
+                                {editingId && form.tipo === 'partido' && form.para.startsWith('equipo:') && form.estado !== 'cancelado' && form.fecha <= fechaISO(new Date()) && (
+                                    <Link className="btn-ghost" href={`/panel_entrenador/partidos?nuevo=1&equipo=${form.para.split(':')[1]}&horario=${editingId}`}>
+                                        <FaTrophy /> Registrar resultado
+                                    </Link>
+                                )}
+                                <button className="btn-ghost" disabled={guardando} onClick={() => setModal(false)}>Cancelar</button>
+                                <button className="btn-primary" disabled={guardando} onClick={saveEvent}>{guardando ? 'Guardando…' : 'Guardar'}</button>
+                            </footer>
+                        </article>
+                    </aside>
+                )}
+
+                {asis && (
+                    <aside className="overlay open" onClick={e => e.target === e.currentTarget && eventoAsis && cerrarAsistencia()}>
+                        <article className="modal modal-lg" onClick={e => e.stopPropagation()}>
+                            <header className="modal-head">
+                                <h4 className="modal-title"><FaClipboardUser /> {eventoAsis ? `Asistencia · ${eventoAsis.evento.titulo}` : 'Asistencia'}</h4>
+                                <button className="modal-close" onClick={() => (eventoAsis ? cerrarAsistencia() : setAsis(null))}><FaXmark className="fa-solid" /></button>
+                            </header>
+                            {!eventoAsis && <div className="hor-estado" role="status"><span className="hor-pulso" />Cargando lista…</div>}
+                            {eventoAsis && (
+                                <>
+                                    <p className="as-sub">
+                                        {eventoAsis.evento.fecha.split('-').reverse().join('/')} · {eventoAsis.evento.horaInicio} – {eventoAsis.evento.horaFin}
+                                        {eventoAsis.evento.equipo ? ` · ${eventoAsis.evento.equipo.nombre}` : eventoAsis.evento.deportistas?.length ? ` · ${eventoAsis.evento.deportistas.length === 1 ? '1 citado' : `${eventoAsis.evento.deportistas.length} citados`}` : ''}
+                                    </p>
+                                    {!eventoAsis.puedePasarLista && <div className="hor-estado mal" role="status">Solo puedes pasar lista de eventos que ya llegaron.</div>}
+                                    {asisError && <div className="hor-estado mal" role="alert">{asisError}</div>}
+                                    <div className="as-resumen">
+                                        {ASISTENCIA.map(o => (
+                                            <span key={o.v} className={`as-chip as-${o.c}`}>{o.t} · {Object.values(asisFilas).filter(f => f.estado === o.v).length}</span>
+                                        ))}
+                                        <span className="as-chip">Sin marcar · {Object.values(asisFilas).filter(f => !f.estado).length}</span>
+                                        {eventoAsis.puedePasarLista && <button className="as-todos" onClick={() => marcarTodos('presente')}>Marcar a todos presentes</button>}
+                                    </div>
+                                    {eventoAsis.deportistas.length === 0 && <div className="as-vacio">Este evento no tiene deportistas todavía.</div>}
+                                    <ul className="as-lista">
+                                        {eventoAsis.deportistas.map(d => {
+                                            const f = asisFilas[d.id] || {};
+                                            const notaAbierta = asisNota[d.id] || f.observacion;
                                             return (
-                                                <li key={d.id} role="option" aria-selected={on}>
-                                                    <button type="button" className={`cit-fila ${on ? 'on' : ''}`} onClick={() => alternarCitado(d)}>
-                                                        <span className="cit-check">{on && <i className="fa-solid fa-check"></i>}</span>
-                                                        <span className="cit-av">{iniciales(nombreDe(d))}</span>
-                                                        <span className="cit-nom">{nombreDe(d)}</span>
-                                                        {d.posicion && <small>{d.posicion}</small>}
-                                                    </button>
+                                                <li key={d.id} className={`as-fila ${d.activo ? '' : 'as-inactivo'}`}>
+                                                    <div className="as-persona">
+                                                        <span className="as-avatar">{`${d.nombre?.[0] ?? ''}${d.apellido?.[0] ?? ''}`.toUpperCase()}</span>
+                                                        <div>
+                                                            <strong>{d.nombre} {d.apellido}</strong>
+                                                            <small>{d.activo ? [d.posicion, d.numeroCamiseta != null && `N.º ${d.numeroCamiseta}`].filter(Boolean).join(' · ') || ' ' : 'Ya no está en este evento'}</small>
+                                                        </div>
+                                                    </div>
+                                                    <div className="as-botones" role="group" aria-label={`Asistencia de ${d.nombre}`}>
+                                                        {ASISTENCIA.map(o => (
+                                                            <button key={o.v} type="button" disabled={!eventoAsis.puedePasarLista} aria-pressed={f.estado === o.v}
+                                                                className={`as-op as-${o.c} ${f.estado === o.v ? 'on' : ''}`} onClick={() => marcar(d.id, o.v)}>{o.t}</button>
+                                                        ))}
+                                                        <button type="button" className={`as-nota-btn ${notaAbierta ? 'on' : ''}`} onClick={() => setAsisNota(n => ({ ...n, [d.id]: !n[d.id] }))} title="Observación" aria-label={`Observación de ${d.nombre}`}>
+                                                            <FaCommentDots className="fa-solid fa-comment-dots" />
+                                                        </button>
+                                                    </div>
+                                                    {notaAbierta && (
+                                                        <div className="as-nota">
+                                                            <textarea className="field-ta" rows="2" maxLength={1000} value={f.observacion || ''} placeholder="Observación sobre este deportista en este evento…"
+                                                                onChange={e => setAsisFilas(x => ({ ...x, [d.id]: { ...x[d.id], observacion: e.target.value } }))}></textarea>
+                                                            <label className="as-visible">
+                                                                <input type="checkbox" checked={!!f.observacionVisible} onChange={e => setAsisFilas(x => ({ ...x, [d.id]: { ...x[d.id], observacionVisible: e.target.checked } }))} />
+                                                                Visible para el deportista {f.observacionVisible ? '(le llegará un aviso)' : '(solo tú la ves)'}
+                                                            </label>
+                                                        </div>
+                                                    )}
                                                 </li>
                                             );
                                         })}
                                     </ul>
-                                </div>
+                                    <footer className="modal-foot">
+                                        <button className="btn-ghost" disabled={guardando} onClick={cerrarAsistencia}>Cerrar</button>
+                                        <button className="btn-primary" disabled={guardando || asisCambios.length === 0} onClick={guardarLista}>
+                                            {guardando ? 'Guardando…' : asisCambios.length ? `Guardar (${asisCambios.length})` : 'Guardar'}
+                                        </button>
+                                    </footer>
+                                </>
                             )}
-                            <label className="field">
-                                <span className="field-label">Tipo</span>
-                                <select className="field-sel" value={form.tipo} onChange={e => setForm(f => ({ ...f, tipo: e.target.value }))}>
-                                    {TIPOS.map(o => <option key={o.v} value={o.v}>{o.t}</option>)}
-                                </select>
-                            </label>
-                            <label className="field">
-                                <span className="field-label">Lugar</span>
-                                <input className="field-inp" value={form.place} maxLength={150} onChange={e => setForm(f => ({ ...f, place: e.target.value }))} placeholder="Cancha 1…" />
-                            </label>
-                            <label className="field">
-                                <span className="field-label">Fecha</span>
-                                <input className="field-inp" type="date" value={form.fecha} onChange={e => setForm(f => ({ ...f, fecha: e.target.value }))} />
-                            </label>
-                            <label className="field">
-                                <span className="field-label">Hora inicio</span>
-                                <input className="field-inp" type="time" value={form.horaI} onChange={e => setForm(f => ({ ...f, horaI: e.target.value }))} />
-                            </label>
-                            <label className="field">
-                                <span className="field-label">Hora fin</span>
-                                <input className="field-inp" type="time" value={form.horaF} onChange={e => setForm(f => ({ ...f, horaF: e.target.value }))} />
-                            </label>
-                            {editingId && (
-                                <label className="field">
-                                    <span className="field-label">Estado</span>
-                                    <select className="field-sel" value={form.estado} onChange={e => setForm(f => ({ ...f, estado: e.target.value }))}>
-                                        {ESTADOS.map(o => <option key={o.v} value={o.v}>{o.t}</option>)}
-                                    </select>
-                                </label>
-                            )}
-                            <label className="field form-full">
-                                <span className="field-label">Indicaciones</span>
-                                <textarea className="field-ta" rows="3" maxLength={2000} value={form.notes} onChange={e => setForm(f => ({ ...f, notes: e.target.value }))} placeholder="Qué llevar, qué se va a trabajar, punto de encuentro… (los deportistas lo ven)"></textarea>
-                            </label>
-                        </div>
-                        <footer className="modal-foot">
-                            {editingId && <button className="btn-danger-sm" disabled={guardando} onClick={deleteEvent}><i className="fa-solid fa-trash"></i> Eliminar</button>}
-                            {editingId && events.concat(proximos).find(e => e.id === editingId)?.conLista && form.estado !== 'cancelado' && (
-                                <button className="btn-ghost" disabled={guardando} onClick={abrirAsistencia}>
-                                    <i className="fa-solid fa-clipboard-user"></i> Asistencia
-                                </button>
-                            )}
-                            {editingId && form.tipo === 'partido' && form.para.startsWith('equipo:') && form.estado !== 'cancelado' && form.fecha <= fechaISO(new Date()) && (
-                                <Link className="btn-ghost" href={`/panel_entrenador/partidos?nuevo=1&equipo=${form.para.split(':')[1]}&horario=${editingId}`}>
-                                    <i className="fa-solid fa-trophy"></i> Registrar resultado
-                                </Link>
-                            )}
-                            <button className="btn-ghost" disabled={guardando} onClick={() => setModal(false)}>Cancelar</button>
-                            <button className="btn-primary" disabled={guardando} onClick={saveEvent}>{guardando ? 'Guardando…' : 'Guardar'}</button>
-                        </footer>
-                    </article>
-                </aside>
-            )}
+                        </article>
+                    </aside>
+                )}
 
-            {asis && (
-                <aside className="overlay open" onClick={e => e.target === e.currentTarget && eventoAsis && cerrarAsistencia()}>
-                    <article className="modal modal-lg" onClick={e => e.stopPropagation()}>
-                        <header className="modal-head">
-                            <h4 className="modal-title"><i className="fa-solid fa-clipboard-user"></i> {eventoAsis ? `Asistencia · ${eventoAsis.evento.titulo}` : 'Asistencia'}</h4>
-                            <button className="modal-close" onClick={() => (eventoAsis ? cerrarAsistencia() : setAsis(null))}><i className="fa-solid fa-xmark"></i></button>
-                        </header>
-                        {!eventoAsis && <div className="hor-estado" role="status"><span className="hor-pulso" />Cargando lista…</div>}
-                        {eventoAsis && (
-                            <>
-                                <p className="as-sub">
-                                    {eventoAsis.evento.fecha.split('-').reverse().join('/')} · {eventoAsis.evento.horaInicio} – {eventoAsis.evento.horaFin}
-                                    {eventoAsis.evento.equipo ? ` · ${eventoAsis.evento.equipo.nombre}` : eventoAsis.evento.deportistas?.length ? ` · ${eventoAsis.evento.deportistas.length === 1 ? '1 citado' : `${eventoAsis.evento.deportistas.length} citados`}` : ''}
-                                </p>
-                                {!eventoAsis.puedePasarLista && <div className="hor-estado mal" role="status">Solo puedes pasar lista de eventos que ya llegaron.</div>}
-                                {asisError && <div className="hor-estado mal" role="alert">{asisError}</div>}
-                                <div className="as-resumen">
-                                    {ASISTENCIA.map(o => (
-                                        <span key={o.v} className={`as-chip as-${o.c}`}>{o.t} · {Object.values(asisFilas).filter(f => f.estado === o.v).length}</span>
-                                    ))}
-                                    <span className="as-chip">Sin marcar · {Object.values(asisFilas).filter(f => !f.estado).length}</span>
-                                    {eventoAsis.puedePasarLista && <button className="as-todos" onClick={() => marcarTodos('presente')}>Marcar a todos presentes</button>}
-                                </div>
-                                {eventoAsis.deportistas.length === 0 && <div className="as-vacio">Este evento no tiene deportistas todavía.</div>}
-                                <ul className="as-lista">
-                                    {eventoAsis.deportistas.map(d => {
-                                        const f = asisFilas[d.id] || {};
-                                        const notaAbierta = asisNota[d.id] || f.observacion;
-                                        return (
-                                            <li key={d.id} className={`as-fila ${d.activo ? '' : 'as-inactivo'}`}>
-                                                <div className="as-persona">
-                                                    <span className="as-avatar">{`${d.nombre?.[0] ?? ''}${d.apellido?.[0] ?? ''}`.toUpperCase()}</span>
-                                                    <div>
-                                                        <strong>{d.nombre} {d.apellido}</strong>
-                                                        <small>{d.activo ? [d.posicion, d.numeroCamiseta != null && `N.º ${d.numeroCamiseta}`].filter(Boolean).join(' · ') || ' ' : 'Ya no está en este evento'}</small>
-                                                    </div>
-                                                </div>
-                                                <div className="as-botones" role="group" aria-label={`Asistencia de ${d.nombre}`}>
-                                                    {ASISTENCIA.map(o => (
-                                                        <button key={o.v} type="button" disabled={!eventoAsis.puedePasarLista} aria-pressed={f.estado === o.v}
-                                                            className={`as-op as-${o.c} ${f.estado === o.v ? 'on' : ''}`} onClick={() => marcar(d.id, o.v)}>{o.t}</button>
-                                                    ))}
-                                                    <button type="button" className={`as-nota-btn ${notaAbierta ? 'on' : ''}`} onClick={() => setAsisNota(n => ({ ...n, [d.id]: !n[d.id] }))} title="Observación" aria-label={`Observación de ${d.nombre}`}>
-                                                        <i className="fa-solid fa-comment-dots"></i>
-                                                    </button>
-                                                </div>
-                                                {notaAbierta && (
-                                                    <div className="as-nota">
-                                                        <textarea className="field-ta" rows="2" maxLength={1000} value={f.observacion || ''} placeholder="Observación sobre este deportista en este evento…"
-                                                            onChange={e => setAsisFilas(x => ({ ...x, [d.id]: { ...x[d.id], observacion: e.target.value } }))}></textarea>
-                                                        <label className="as-visible">
-                                                            <input type="checkbox" checked={!!f.observacionVisible} onChange={e => setAsisFilas(x => ({ ...x, [d.id]: { ...x[d.id], observacionVisible: e.target.checked } }))} />
-                                                            Visible para el deportista {f.observacionVisible ? '(le llegará un aviso)' : '(solo tú la ves)'}
-                                                        </label>
-                                                    </div>
-                                                )}
-                                            </li>
-                                        );
-                                    })}
-                                </ul>
-                                <footer className="modal-foot">
-                                    <button className="btn-ghost" disabled={guardando} onClick={cerrarAsistencia}>Cerrar</button>
-                                    <button className="btn-primary" disabled={guardando || asisCambios.length === 0} onClick={guardarLista}>
-                                        {guardando ? 'Guardando…' : asisCambios.length ? `Guardar (${asisCambios.length})` : 'Guardar'}
-                                    </button>
-                                </footer>
-                            </>
-                        )}
-                    </article>
+                <aside className={`toast ${toast.show ? 'show' : ''}`}>
+                    <FaCircleCheck id="toastIcon" />
+                    <span>{toast.msg}</span>
                 </aside>
-            )}
-
-            <aside className={`toast ${toast.show ? 'show' : ''}`}>
-                <i className="fa-solid fa-circle-check" id="toastIcon"></i>
-                <span>{toast.msg}</span>
-            </aside>
-        </main>
+            </main>
 
         </>
     );

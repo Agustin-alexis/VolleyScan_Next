@@ -261,7 +261,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
   width: 100%;
   padding: 10px;
   border-radius: var(--radius-sm);
-  color: var(--accent-red);
+  color: white;
   font-size: .85rem;
   font-weight: 600;
   border: 1px solid rgba(239, 68, 68, .35);
@@ -272,7 +272,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .btn--logout:hover {
-  background: red;
+  background: rgba(158, 16, 16, 0.693);
 }
 
 /* ── Botones ── */
@@ -322,7 +322,7 @@ input[type="time"]::-webkit-calendar-picker-indicator {
 }
 
 .btn--danger {
-  background: red;
+  background: rgba(158, 16, 16, 0.693);
   color: #fff;
 }
 

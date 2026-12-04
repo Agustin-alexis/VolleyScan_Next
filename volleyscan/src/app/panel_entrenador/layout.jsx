@@ -82,6 +82,7 @@ export default function PanelLayout({ children }) {
 
   return (
     <div
+      className="panel-shell"
       style={{
         display: "flex",
         width: "100%",
@@ -93,15 +94,24 @@ export default function PanelLayout({ children }) {
       <Sidebar entrenador={entrenador} />
 
       {/* Campana de avisos: flotante arriba a la derecha */}
-      <CampanaAvisos />
+      <div className="no-print">
+        <CampanaAvisos />
+      </div>
 
       <main
+        className="panel-content"
         style={{
           flex: 1,
           minWidth: 0,
+          width: "100%",
+          minHeight: "100dvh",
           height: "100dvh",
           overflowY: "auto",
-          padding: "20px",
+          padding: 0,
+          margin: 0,
+          border: "none",
+          borderRadius: 0,
+          boxShadow: "none",
           boxSizing: "border-box",
         }}
       >

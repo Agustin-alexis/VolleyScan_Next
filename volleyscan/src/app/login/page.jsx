@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 import Logo from "@/app/public/img/Logo.VS.jpg"
 import { iniciarSesion, ErrorApi } from '@/app/services/panelApi'
+import { api, ApiError, getToken, actualizarUsuario, cerrarSesion } from '@/lib/api'
 import './page.css'
 import BotonGoogle from '../components/BotonGoogle'
 
@@ -59,18 +60,47 @@ function LoginFormContent() {
     setSiguiente(destinoDeInvitacion())
   }, [])
 
-  // Si ya hay una sesión válida (token sin vencer), redirige directo a su panel
+  // Si ya hay una sesión guardada, valida el token con /api/auth/me antes de redirigir
   useEffect(() => {
-    try {
-      const token = localStorage.getItem('vs_token')
-      const usuario = JSON.parse(localStorage.getItem('vs_usuario') || 'null')
-      if (!token || !usuario?.rol) return
-      const carga = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')))
-      if (carga.exp && carga.exp * 1000 <= Date.now()) return
-      const rol = String(usuario.rol).trim().toLowerCase()
-      router.replace(destinoDeInvitacion() ?? DESTINO_POR_ROL[rol] ?? '/usuario/dashboard')
-    } catch {
-      /* localStorage bloqueado o token ilegible: se queda en el login */
+    let cancelado = false
+
+    async function verificarSesionPrevia() {
+      const token = getToken()
+      if (!token) return
+
+      try {
+        const carga = JSON.parse(atob(token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')))
+        if (carga.exp && carga.exp * 1000 <= Date.now()) {
+          cerrarSesion()
+          return
+        }
+      } catch {
+        cerrarSesion()
+        return
+      }
+
+      try {
+        const yo = await api('/auth/me')
+        if (cancelado) return
+        actualizarUsuario(yo)
+        const crudo = yo?.rol ?? yo?.role ?? yo?.user?.rol ?? yo?.usuario?.rol ?? ''
+        const rol = String(crudo).trim().toLowerCase()
+        if (!rol) {
+          cerrarSesion()
+          return
+        }
+        router.replace(destinoDeInvitacion() ?? DESTINO_POR_ROL[rol] ?? '/usuario/dashboard')
+      } catch (err) {
+        if (cancelado) return
+        if (err instanceof ApiError && (err.status === 401 || err.status === 403)) {
+          cerrarSesion()
+        }
+      }
+    }
+
+    verificarSesionPrevia()
+    return () => {
+      cancelado = true
     }
   }, [router])
 
@@ -102,7 +132,7 @@ function LoginFormContent() {
     setLoading(true)
     setErrors({})
     try {
-      const usuario = await iniciarSesion(email.trim(), password)
+      const usuario = await iniciarSesion(email.trim(), password, remember)
       showToast(`✓ Bienvenido/a, ${usuario?.nombre ?? ''}. Redirigiendo…`, 'success')
 
       const rol = String(usuario?.rol ?? '').trim().toLowerCase()

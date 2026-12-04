@@ -248,3 +248,47 @@ export function exportarCSV(reporte, checks) {
 export function exportarPDF() {
     window.print();
 }
+
+export function exportarComparativaCSV(datos) {
+    if (!datos || !Array.isArray(datos.tabla) || !Array.isArray(datos.items)) return;
+
+    const nombreItem = (it) =>
+        datos.tipo === "deportistas"
+            ? `${it.nombre || ""} ${it.apellido || ""}`.trim()
+            : (it.nombre || "");
+
+    const dos = datos.items.length === 2;
+    const cab = ["Métrica", ...datos.items.map(nombreItem)];
+    if (dos) cab.push("Diferencia");
+
+    const filas = [cab];
+    for (const f of datos.tabla) {
+        const fila = [
+            f.titulo,
+            ...f.valores.map((v) => {
+                if (v.valor == null) return "";
+                const num = String(v.valor).replace(".", ",");
+                return f.unidad === "%" ? `${num}%` : num;
+            }),
+        ];
+        if (dos) {
+            if (f.diferencia == null) fila.push("");
+            else if (f.diferencia === 0) fila.push("igual");
+            else {
+                const signo = f.diferencia > 0 ? "+" : "";
+                const val = String(f.diferencia).replace(".", ",");
+                fila.push(`${signo}${val}${f.unidad === "%" ? " pts" : ""}`);
+            }
+        }
+        filas.push(fila);
+    }
+
+    const desde = datos.periodo?.desde || "inicio";
+    const hasta = datos.periodo?.hasta || "fin";
+    const texto = "\uFEFF" + filas.map((r) => r.map(celdaCsv).join(";")).join("\r\n");
+    descargar(
+        `volleyscan-comparativa-${datos.tipo || "general"}_${desde}_a_${hasta}.csv`,
+        texto,
+        "text/csv;charset=utf-8",
+    );
+}

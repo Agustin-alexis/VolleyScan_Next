@@ -31,22 +31,6 @@ export default function SeccionGeneral({ draft, disabled, onChange, onSolicitarL
 
             <div className="field-row">
               <div className="field-info">
-                <div className="field-name">Idioma</div>
-              </div>
-              <select
-                className="field-select"
-                value={draft.idioma}
-                disabled={disabled}
-                onChange={(e) => onChange('idioma', e.target.value)}
-              >
-                <option value="es">Español</option>
-                <option value="en">English</option>
-                <option value="pt">Português</option>
-              </select>
-            </div>
-
-            <div className="field-row">
-              <div className="field-info">
                 <div className="field-name">Calidad de video para análisis</div>
               </div>
               <select

@@ -6,11 +6,23 @@ import { listarDeportistas } from "@/lib/vinculos/api";
 import { listarEquipos } from "@/lib/equipos/api";
 import { obtenerReporteEntrenador } from "@/lib/reportes/api";
 import VistaPrevia from "./VistaPrevia";
-import { exportarCSV, exportarJSON, exportarPDF, fmtFecha } from "./exportar";
-import { FaCheck } from "react-icons/fa";
 import DetalleDeportista from "./DetalleDeportista";
 import Comparar from "./Comparar";
 import { isoLocal } from "./comparativasUtil";
+import { exportarCSV, exportarJSON, exportarPDF, fmtFecha } from "./exportar";
+import { FaCheck } from "react-icons/fa";
+import {
+    FaArrowLeft,
+    FaChevronRight,
+    FaCircleCheck,
+    FaDownload,
+    FaEye,
+    FaFileCode,
+    FaFileCsv,
+    FaFileExport,
+    FaFilePdf,
+    FaRotateLeft,
+} from "react-icons/fa6";
 
 const TIPOS = [
     { id: "individual", label: "Individual" },
@@ -138,31 +150,45 @@ export default function Reportes() {
             <h2 className="page-title no-print">Reportes</h2>
 
             <nav className="cmp-tabs no-print" role="tablist">
-                <button type="button" role="tab" aria-selected={vista === "reportes"} className={vista === "reportes" ? "on" : ""} onClick={() => setVista("reportes")}>
+                <button
+                    type="button"
+                    role="tab"
+                    aria-selected={vista === "reportes"}
+                    className={vista === "reportes" ? "on" : ""}
+                    onClick={() => setVista("reportes")}
+                >
                     Generar reporte
                 </button>
-                <button type="button" role="tab" aria-selected={vista === "comparar"} className={vista === "comparar" ? "on" : ""} onClick={() => setVista("comparar")}>
+                <button
+                    type="button"
+                    role="tab"
+                    aria-selected={vista === "comparar"}
+                    className={vista === "comparar" ? "on" : ""}
+                    onClick={() => setVista("comparar")}
+                >
                     Comparar
                 </button>
             </nav>
 
             {vista === "comparar" && <Comparar showToast={showToast} />}
 
-            {vista === "reportes" && <section className="stepper no-print">
-                {[["1", "Filtros"], ["2", "Vista previa"], ["3", "Exportar"]].map(([n, label], i) => (
-                    <div key={n} style={{ display: "contents" }}>
-                        <article
-                            className={`step ${step === i + 1 ? "active" : step > i + 1 ? "done" : ""}`}
-                            onClick={() => goStep(i + 1)}
-                            style={{ cursor: "pointer" }}
-                        >
-                            <span className="step-num">{n}</span>
-                            <p className="step-label">{label}</p>
-                        </article>
-                        {i < 2 && <span className="step-arrow"><i className="fa-solid fa-chevron-right"></i></span>}
-                    </div>
-                ))}
-            </section>}
+            {vista === "reportes" && (
+                <section className="stepper no-print">
+                    {[["1", "Filtros"], ["2", "Vista previa"], ["3", "Exportar"]].map(([n, label], i) => (
+                        <div key={n} style={{ display: "contents" }}>
+                            <article
+                                className={`step ${step === i + 1 ? "active" : step > i + 1 ? "done" : ""}`}
+                                onClick={() => goStep(i + 1)}
+                                style={{ cursor: "pointer" }}
+                            >
+                                <span className="step-num">{n}</span>
+                                <p className="step-label">{label}</p>
+                            </article>
+                            {i < 2 && <span className="step-arrow"><FaChevronRight /></span>}
+                        </div>
+                    ))}
+                </section>
+            )}
 
             {vista === "reportes" && (cargandoLista ? (
                 <section className="panel rep-state">Cargando deportistas...</section>
@@ -221,7 +247,7 @@ export default function Reportes() {
                                         {Object.keys(checks).map((k) => (
                                             <label key={k} className="check-opt">
                                                 <input type="checkbox" checked={checks[k]} onChange={(e) => setChecks((c) => ({ ...c, [k]: e.target.checked }))} />
-                                                <span className="check-box"><FaCheck className="fa-solid fa-check" /></span>
+                                                <span className="check-box"><FaCheck className="fa-solid" /></span>
                                                 <span className="check-text">{k}</span>
                                             </label>
                                         ))}
@@ -246,8 +272,8 @@ export default function Reportes() {
                             </section>
 
                             <section className="step-btns">
-                                <button className="btn-sec" onClick={reset}><i className="fa-solid fa-rotate-left"></i> Restablecer</button>
-                                <button className="btn-pri" onClick={() => goStep(2)}><i className="fa-solid fa-eye"></i> Vista previa</button>
+                                <button className="btn-sec" onClick={reset}><FaRotateLeft /> Restablecer</button>
+                                <button className="btn-pri" onClick={() => goStep(2)}><FaEye /> Vista previa</button>
                             </section>
                         </section>
                     )}
@@ -265,9 +291,9 @@ export default function Reportes() {
                                 <DetalleDeportista atletaId={Number(atletaId)} desde={desde} hasta={hasta} />
                             )}
                             <section className="step-btns no-print">
-                                <button className="btn-sec" onClick={() => goStep(1)}><i className="fa-solid fa-arrow-left"></i> Volver</button>
+                                <button className="btn-sec" onClick={() => goStep(1)}><FaArrowLeft /> Volver</button>
                                 <button className="btn-pri" disabled={!reporte || cargandoRep} onClick={() => goStep(3)}>
-                                    <i className="fa-solid fa-file-export"></i> Exportar
+                                    <FaFileExport /> Exportar
                                 </button>
                             </section>
                         </section>
@@ -282,12 +308,12 @@ export default function Reportes() {
                                 </p>
                                 <section className="export-opts">
                                     {[
-                                        { fmt: "pdf", icon: "fa-file-pdf", color: "#f87171", label: "PDF", sub: "Imprimir / Guardar PDF (A4)" },
-                                        { fmt: "csv", icon: "fa-file-csv", color: "#22d3a5", label: "CSV", sub: "Excel (UTF-8, ;)" },
-                                        { fmt: "json", icon: "fa-file-code", color: "#60a5fa", label: "JSON", sub: "Datos limpios" },
-                                    ].map((o) => (
+                                        { fmt: "pdf", Icon: FaFilePdf, color: "#f87171", label: "PDF", sub: "Imprimir / Guardar PDF (A4)" },
+                                        { fmt: "csv", Icon: FaFileCsv, color: "#22d3a5", label: "CSV", sub: "Excel (UTF-8, ;)" },
+                                        { fmt: "json", Icon: FaFileCode, color: "#60a5fa", label: "JSON", sub: "Datos limpios" },
+                                    ].map(({ Icon, ...o }) => (
                                         <article key={o.fmt} className={`export-opt ${formato === o.fmt ? "selected" : ""}`} onClick={() => setFormato(o.fmt)}>
-                                            <i className={`fa-solid ${o.icon}`} style={{ color: o.color }}></i>
+                                            <Icon style={{ color: o.color }} />
                                             <p>{o.label}</p>
                                             <small>{o.sub}</small>
                                         </article>
@@ -304,9 +330,9 @@ export default function Reportes() {
                             </div>
 
                             <section className="step-btns no-print">
-                                <button className="btn-sec" onClick={() => goStep(2)}><i className="fa-solid fa-arrow-left"></i> Volver</button>
+                                <button className="btn-sec" onClick={() => goStep(2)}><FaArrowLeft /> Volver</button>
                                 <button className="btn-green" disabled={!reporte} onClick={doExport}>
-                                    <i className="fa-solid fa-download"></i> Exportar ahora
+                                    <FaDownload /> Exportar ahora
                                 </button>
                             </section>
                         </section>
@@ -315,7 +341,7 @@ export default function Reportes() {
             ))}
 
             <aside className={`toast no-print ${toast.show ? "show" : ""}`}>
-                <i className="fa-solid fa-circle-check" id="toastIcon"></i>
+                <FaCircleCheck id="toastIcon" />
                 <span>{toast.msg}</span>
             </aside>
         </main>

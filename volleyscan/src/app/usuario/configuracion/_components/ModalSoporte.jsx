@@ -2,10 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { FaXmark, FaPaperPlane, FaChevronDown } from "react-icons/fa6";
-import { api } from "@/lib/api";
-
-// true = envío simulado (setTimeout). Cambiar a false cuando exista el endpoint en Django.
-const SIMULAR = true;
+import { api, ApiError } from "@/lib/api";
 
 const CONFIG = {
     contacto: {
@@ -52,25 +49,30 @@ export default function ModalSoporte({ modo, onClose, showToast }) {
         setEnviando(true);
 
         try {
-            if (SIMULAR) {
-                await new Promise((r) => setTimeout(r, 900));
-            } else {
-                await api("/usuario/soporte/", {
-                    method: "POST",
-                    body: {
-                        modo,
-                        tipo,
-                        asunto: asunto.trim(),
-                        mensaje: mensaje.trim(),
-                        pagina: window.location.pathname,
-                        navegador: navigator.userAgent,
-                    },
-                });
-            }
+            await api("/usuario/soporte/", {
+                method: "POST",
+                body: {
+                    modo,
+                    tipo,
+                    asunto: asunto.trim(),
+                    mensaje: mensaje.trim(),
+                    pagina: window.location.pathname,
+                    navegador: navigator.userAgent,
+                },
+            });
             showToast(cfg.ok, "success");
             onClose();
-        } catch {
-            setError("No se pudo enviar. Inténtalo de nuevo en un momento.");
+        } catch (err) {
+            let detalle = "No se pudo enviar. Inténtalo de nuevo en un momento.";
+            if (err instanceof ApiError && err.data) {
+                if (typeof err.data.detail === "string") {
+                    detalle = err.data.detail;
+                } else {
+                    const primero = Object.values(err.data).flat().find((v) => typeof v === "string");
+                    if (primero) detalle = primero;
+                }
+            }
+            setError(detalle);
             setEnviando(false);
         }
     }

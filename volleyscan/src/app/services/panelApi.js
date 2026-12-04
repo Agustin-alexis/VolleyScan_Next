@@ -72,20 +72,20 @@ export async function apiFetch(ruta, { metodo = 'GET', cuerpo, token = obtenerTo
     return datos
 }
 
-/** Guarda la sesión (localStorage, formato de @/lib/api) y devuelve el usuario. */
-function abrirSesion(datos) {
-    guardarSesion(datos) // vs_token + vs_usuario
+/** Guarda la sesión (localStorage o sessionStorage según remember) y devuelve el usuario. */
+function abrirSesion(datos, remember = true) {
+    guardarSesion({ ...datos, remember }) // vs_token + vs_usuario
     return datos.usuario
 }
 
 /** Inicia sesión y devuelve el usuario. */
-export async function iniciarSesion(email, password) {
+export async function iniciarSesion(email, password, remember = true) {
     const datos = await apiFetch('/auth/login', {
         metodo: 'POST',
         cuerpo: { email, password },
         token: null,
     })
-    return abrirSesion(datos)
+    return abrirSesion(datos, remember)
 }
 
 /** Registra una cuenta nueva, abre la sesión y devuelve el usuario. */

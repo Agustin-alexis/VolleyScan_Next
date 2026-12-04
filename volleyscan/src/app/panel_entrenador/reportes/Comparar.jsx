@@ -3,11 +3,13 @@
 import "./Comparativas.css";
 import { useEffect, useMemo, useState } from "react";
 import { FaArrowUp, FaArrowDown, FaMinus, FaInfoCircle, FaPrint, FaCheck, FaTrophy } from "react-icons/fa";
+import { FaCodeCompare, FaFileCsv } from "react-icons/fa6";
 import { listarDeportistas } from "@/lib/vinculos/api";
 import { listarEquipos } from "@/lib/equipos/api";
 import { listarPartidos } from "@/lib/partidos/api";
 import { compararReportes, LIMITES } from "@/lib/reportes/comparativas";
 import { COLORES, diasEntre, fmtDia, fmtDiaAnio, fmtVal, iniciales, isoLocal, nombreCompleto, sumarDias } from "./comparativasUtil";
+import { exportarComparativaCSV } from "./exportar";
 
 const MODOS = [
     { id: "deportistas", label: "Deportistas", ayuda: `Elige de 2 a ${LIMITES.deportistas} deportistas.` },
@@ -76,7 +78,7 @@ function Resultado({ datos }) {
     const dos = datos.items.length === 2;
 
     return (
-        <section className="cmp-resultado">
+        <section className="cmp-resultado rep-printable">
             <header className="cmp-res-cab">
                 <div>
                     <p className="cmp-portada-nombre">Comparativa de {MODOS.find((m) => m.id === datos.tipo)?.label.toLowerCase()}</p>
@@ -86,7 +88,10 @@ function Resultado({ datos }) {
                             : `${fmtDiaAnio(datos.periodo.desde)} – ${fmtDiaAnio(datos.periodo.hasta)}`}
                     </p>
                 </div>
-                <button type="button" className="btn-sec no-print" onClick={() => window.print()}><FaPrint /> Imprimir / PDF</button>
+                <div className="no-print" style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                    <button type="button" className="btn-sec" onClick={() => exportarComparativaCSV(datos)}><FaFileCsv /> Exportar Excel (CSV)</button>
+                    <button type="button" className="btn-sec" onClick={() => window.print()}><FaPrint /> Imprimir / PDF</button>
+                </div>
             </header>
 
             {datos.advertencias.map((t) => (
@@ -393,7 +398,7 @@ export default function Comparar({ showToast }) {
 
                 <section className="step-btns">
                     <button type="button" className="btn-pri" disabled={cargando} onClick={generar}>
-                        <i className="fa-solid fa-code-compare"></i> {cargando ? "Comparando…" : "Comparar"}
+                        <FaCodeCompare /> {cargando ? "Comparando…" : "Comparar"}
                     </button>
                 </section>
             </article>
