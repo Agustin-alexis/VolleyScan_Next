@@ -295,7 +295,7 @@ export function useAsistenteBackend({ onEvaluacionCompletada, onSecuenciaDescart
     const sessionStartMsRef = useRef(0);
     const sesionPersistidaRef = useRef(false);
     const persistirFinSesionRef = useRef(null);
-    const gestoIdRef = useRef('auto');
+    const gestoIdRef = useRef('remate');
     const usuarioIdRef = useRef('');
     const modoHistoricoRef = useRef(false);
     const snapshotsMapRef = useRef(new Map());
@@ -311,7 +311,7 @@ export function useAsistenteBackend({ onEvaluacionCompletada, onSecuenciaDescart
     const [backendConnected, setBackendConnected] = useState(false);
     const [sesionId, setSesionId] = useState('pendiente');
     const [usuarioId, setUsuarioId] = useState('00000000-0000-0000-0000-000000000001');
-    const [gestoSeleccionado, setGestoSeleccionado] = useState('auto');
+    const [gestoSeleccionado, setGestoSeleccionado] = useState('remate');
     const [vozActiva, setVozActiva] = useState(true);
     const [fraseCoach, setFraseCoach] = useState('"Inicia tu carrera de aproximación con flexión de piernas..."');
     const [fraseCoachBar, setFraseCoachBar] = useState('"Listo para iniciar la sesión de entrenamiento."');
@@ -644,7 +644,11 @@ export function useAsistenteBackend({ onEvaluacionCompletada, onSecuenciaDescart
                 const tvNum = Number(
                     datos.metricas_fisicas?.tiempo_vuelo_segundos ?? datos.tiempo_vuelo_segundos ?? 0,
                 );
-                const gestoRaw = String(datos.gesto_detectado || datos.gesto_tecnico || 'Remate').trim();
+                // Lo que el deportista ELIGE en el selector manda sobre lo que adivina el motor.
+                // Solo en "auto" se usa el gesto que detecta la IA.
+                const gestoRawIA = String(datos.gesto_detectado || datos.gesto_tecnico || 'Remate').trim();
+                const gestoElegido = String(gestoIdRef.current || '').toLowerCase();
+                const gestoRaw = gestoElegido && gestoElegido !== 'auto' ? gestoElegido : gestoRawIA;
                 const gestoNombre = MAPA_NOMBRES_GESTO[gestoRaw.toLowerCase()] || gestoRaw;
                 const scoreFasesCalc = calcularScoreGlobalDesdeFases(datos.fases);
                 const scoreRawNum =
@@ -655,6 +659,9 @@ export function useAsistenteBackend({ onEvaluacionCompletada, onSecuenciaDescart
 
                 const seqItem = {
                     ...datos,
+                    gesto_detectado: gestoRaw,
+                    gesto_tecnico: gestoRaw,
+                    gestoDetectadoIA: gestoRawIA,
                     gestoNombre,
                     scoreGlobal,
                     scoreExacto: Number(scoreRawNum.toFixed(1)),
@@ -758,7 +765,11 @@ export function useAsistenteBackend({ onEvaluacionCompletada, onSecuenciaDescart
 
                 // Sincronizar cada captura completada con el Historial de IA (local + Supabase :8000) y Notificaciones
                 try {
-                    const repUnificada = adaptarEvaluacionBackendARep(datos, 'intermedio', seqItem);
+                    const repUnificada = adaptarEvaluacionBackendARep(
+                        { ...datos, gesto_detectado: gestoRaw, gesto_tecnico: gestoRaw },
+                        'intermedio',
+                        seqItem,
+                    );
                     if (repUnificada) {
                         const {
                             videoReplayBase64: _dropGif,
