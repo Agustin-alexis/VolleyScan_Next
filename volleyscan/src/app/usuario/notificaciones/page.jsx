@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useState } from 'react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import './notificaciones.css'
 import {
@@ -15,7 +14,6 @@ import {
     FaBellSlash,
     FaClock,
     FaCheck,
-    FaArrowRight,
     FaUserCheck,
 } from 'react-icons/fa'
 import { FaTrashCan, FaXmark } from 'react-icons/fa6';
@@ -29,13 +27,6 @@ import {
 
 /* Esta página trabaja sobre TODAS las notificaciones del usuario */
 const TODAS = { todas: true }
-
-/* ── Recomendaciones (por ahora fijas) ── */
-const RECOMMENDATIONS = [
-    { id: 1, title: 'Enfócate en tu salto', desc: 'Mejora la altura y la explosividad.', img: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&q=75', link: '/usuario/rutinas' },
-    { id: 2, title: 'Trabaja tu recepción', desc: 'Practica la plataforma más baja.', img: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=400&q=75', link: '/usuario/rutinas' },
-    { id: 3, title: 'Analiza tu saque', desc: 'Detecta errores con la IA en tiempo real.', img: 'https://images.unsplash.com/photo-1547347298-4074fc3086f0?w=400&q=75', link: '/usuario/analisis' },
-]
 
 const ICONS = {
     logro: FaTrophy,
@@ -182,12 +173,11 @@ export default function Notificaciones() {
         <main className="main-content">
 
             <header className="page-header">
-                <h1 className="page-header__title">Notificaciones y Feedback</h1>
+                <h1 className="page-header__title">Notificaciones</h1>
             </header>
 
             <div className="notif-layout">
 
-                {/* ── Columna izquierda ── */}
                 <section className="notif-panel" aria-label="Notificaciones">
 
                     {/* Header */}
@@ -285,25 +275,6 @@ export default function Notificaciones() {
                     )}
 
                 </section>
-
-                {/* ── Columna derecha: recomendaciones ── */}
-                <aside className="recommendations-panel" aria-label="Recomendaciones personalizadas">
-                    <h2 className="recommendations-panel__title">Recomendaciones para ti</h2>
-                    <ul className="rec-list">
-                        {RECOMMENDATIONS.map(rec => (
-                            <li key={rec.id} className="rec-item">
-                                <img className="rec-item__thumb" src={rec.img} alt={rec.title} loading="lazy" />
-                                <div className="rec-item__body">
-                                    <p className="rec-item__title">{rec.title}</p>
-                                    <p className="rec-item__desc">{rec.desc}</p>
-                                    <Link className="rec-item__link" href={rec.link}>
-                                        Ver ejercicios <FaArrowRight />
-                                    </Link>
-                                </div>
-                            </li>
-                        ))}
-                    </ul>
-                </aside>
 
             </div>
 

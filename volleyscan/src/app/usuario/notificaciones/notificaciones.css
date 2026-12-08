@@ -1,7 +1,7 @@
 /* ── Layout ── */
 .notif-layout {
   display: grid;
-  grid-template-columns: 1fr 280px;
+  grid-template-columns: 1fr;
   gap: 20px;
   align-items: start;
 }
@@ -168,56 +168,6 @@
 .empty-state i { font-size: 2.2rem; opacity: .35; }
 .empty-state p { font-size: .88rem; }
 
-/* ── Recomendaciones ── */
-.recommendations-panel {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 22px;
-  display: flex; flex-direction: column; gap: 14px;
-}
-
-.recommendations-panel__title {
-  font-family: var(--font-head);
-  font-size: .9rem; font-weight: 700; color: #fff;
-}
-
-.rec-list {
-  display: flex; flex-direction: column; gap: 12px;
-  list-style: none; padding: 0; margin: 0;
-}
-
-.rec-item {
-  background: var(--bg-surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  transition: border-color var(--transition), transform var(--transition);
-}
-.rec-item:hover { border-color: var(--border-bright); transform: translateY(-2px); }
-
-.rec-item__thumb {
-  width: 100%;
-  aspect-ratio: 16/7;
-  object-fit: cover;
-  object-position: center;
-  filter: brightness(.75);
-  display: block;
-  transition: filter var(--transition);
-}
-.rec-item:hover .rec-item__thumb { filter: brightness(.9); }
-
-.rec-item__body { padding: 12px 14px; }
-.rec-item__title { font-family: var(--font-head); font-size: .88rem; font-weight: 700; color: #fff; margin-bottom: 4px; }
-.rec-item__desc  { font-size: .75rem; color: var(--text-secondary); line-height: 1.4; margin-bottom: 10px; }
-.rec-item__link  {
-  display: inline-flex; align-items: center; gap: 6px;
-  font-size: .78rem; font-weight: 600; color: var(--accent-blue);
-  text-decoration: none;
-  transition: color var(--transition);
-}
-.rec-item__link:hover { color: #60a5fa; }
-
 /* ── Toast ── */
 .toast {
   position: fixed; bottom: 24px; right: 24px;
@@ -229,6 +179,3 @@
   animation: slideUp .25s ease;
 }
 @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-/* ── Responsive ── */
-@media (max-width: 960px) { .notif-layout { grid-template-columns: 1fr; } }
