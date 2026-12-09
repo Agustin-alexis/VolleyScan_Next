@@ -25,12 +25,8 @@ body:has(.dashboard-page-container) {
   position: relative;
   min-height: 100vh;
   overflow-x: clip;
-<<<<<<< Updated upstream
   background: linear-gradient(135deg, #0B1023 0%, #111A3A 50%, #050814 100%),
     var(--bg-base);
-=======
-  background: var(--ink);
->>>>>>> Stashed changes
   color: var(--text);
   font-family: 'Poppins', system-ui, sans-serif;
   line-height: 1.5;
@@ -57,11 +53,7 @@ body:has(.dashboard-page-container) {
   z-index: 1;
 }
 
-<<<<<<< Updated upstream
 .logo-1 .dashboard-page-container :focus-visible {
-=======
-.dashboard-page-container :focus-visible {
->>>>>>> Stashed changes
   outline: 2px solid var(--cyan);
   outline-offset: 2px;
 }
@@ -111,12 +103,8 @@ body:has(.dashboard-page-container) {
 }
 
 .vs-spot {
-<<<<<<< Updated upstream
   display: none;
   /* Eliminado el foco seguidor del mouse por resultar intrusivo */
-=======
-  display: none; /* Eliminado el foco seguidor del mouse por resultar intrusivo */
->>>>>>> Stashed changes
 }
 
 .vs-progress {
@@ -275,7 +263,6 @@ body:has(.dashboard-page-container) {
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
-<<<<<<< Updated upstream
 
 .img-pro {
   border-radius: 20px;
@@ -303,27 +290,6 @@ body:has(.dashboard-page-container) {
   background: rgba(255, 255, 255, 0.03);
 }
 
-=======
-.vs-btn-primary {
-  background: var(--text);
-  color: var(--ink);
-}
-
-.vs-btn-primary:hover {
-  background: #cbd5e1;
-}
-
-.vs-btn-ghost {
-  border: 1px solid var(--line-strong);
-  color: #e2e8f0;
-}
-
-.vs-btn-ghost:hover {
-  border-color: var(--muted);
-  background: rgba(255, 255, 255, 0.03);
-}
-
->>>>>>> Stashed changes
 /* ── Hero ────────────────────────────────────────────────---- */
 .vs-hero {
   display: grid;
@@ -353,12 +319,8 @@ body:has(.dashboard-page-container) {
 }
 
 .vs-grad {
-<<<<<<< Updated upstream
   color: var(--cyan);
   /* Degradado cambiado a color sólido limpio o gradiente sutil sin estridencias */
-=======
-  color: var(--cyan); /* Degradado cambiado a color sólido limpio o gradiente sutil sin estridencias */
->>>>>>> Stashed changes
 }
 
 .vs-hero-lead {
@@ -434,12 +396,8 @@ body:has(.dashboard-page-container) {
 }
 
 .vs-scan {
-<<<<<<< Updated upstream
   display: none;
   /* Eliminado el escáner láser molesto */
-=======
-  display: none; /* Eliminado el escáner láser molesto */
->>>>>>> Stashed changes
 }
 
 .vs-corner {
@@ -451,7 +409,6 @@ body:has(.dashboard-page-container) {
   pointer-events: none;
 }
 
-<<<<<<< Updated upstream
 .vs-tl {
   top: 12px;
   left: 12px;
@@ -483,15 +440,6 @@ body:has(.dashboard-page-container) {
 .vs-arc {
   display: none;
   /* Limpiado decorativo innecesario */
-=======
-.vs-tl { top: 12px; left: 12px; border-top-width: 2px; border-left-width: 2px; }
-.vs-tr { top: 12px; right: 12px; border-top-width: 2px; border-right-width: 2px; }
-.vs-bl { bottom: 12px; left: 12px; border-bottom-width: 2px; border-left-width: 2px; }
-.vs-br { right: 12px; bottom: 12px; border-right-width: 2px; border-bottom-width: 2px; }
-
-.vs-arc {
-  display: none; /* Limpiado decorativo innecesario */
->>>>>>> Stashed changes
 }
 
 .vs-chip {
@@ -517,7 +465,6 @@ body:has(.dashboard-page-container) {
   font-variant-numeric: tabular-nums;
 }
 
-<<<<<<< Updated upstream
 .vs-chip-a {
   top: 20%;
   right: 10%;
@@ -532,11 +479,6 @@ body:has(.dashboard-page-container) {
   top: 6%;
   left: 10%;
 }
-=======
-.vs-chip-a { top: 20%; right: 10%; }
-.vs-chip-b { bottom: 20%; left: 10%; }
-.vs-chip-c { top: 6%; left: 10%; }
->>>>>>> Stashed changes
 
 .vs-live {
   width: 6px;
@@ -581,13 +523,9 @@ body:has(.dashboard-page-container) {
 }
 
 @keyframes vs-marquee {
-<<<<<<< Updated upstream
   to {
     transform: translateX(-50%);
   }
-=======
-  to { transform: translateX(-50%); }
->>>>>>> Stashed changes
 }
 
 /* ── Secciones ─────────────────────────────────────────────── */
@@ -624,12 +562,8 @@ body:has(.dashboard-page-container) {
 }
 
 .vs-glow::before {
-<<<<<<< Updated upstream
   display: none;
   /* Eliminado el gradiente falso bajo el cursor */
-=======
-  display: none; /* Eliminado el gradiente falso bajo el cursor */
->>>>>>> Stashed changes
 }
 
 /* ── Tecnología: bento ─────────────────────────────────────── */
@@ -656,7 +590,6 @@ body:has(.dashboard-page-container) {
   border-color: var(--line-strong);
 }
 
-<<<<<<< Updated upstream
 .vs-tile-esqueleto {
   grid-column: span 7;
 }
@@ -672,12 +605,6 @@ body:has(.dashboard-page-container) {
 .vs-tile-tiempo {
   grid-column: span 7;
 }
-=======
-.vs-tile-esqueleto { grid-column: span 7; }
-.vs-tile-comparacion { grid-column: span 5; }
-.vs-tile-feedback { grid-column: span 5; }
-.vs-tile-tiempo { grid-column: span 7; }
->>>>>>> Stashed changes
 
 .vs-icon {
   display: inline-flex;
@@ -719,10 +646,7 @@ body:has(.dashboard-page-container) {
   flex-direction: row;
   align-items: center;
 }
-<<<<<<< Updated upstream
 
-=======
->>>>>>> Stashed changes
 .vs-tile-esqueleto .vs-viz {
   flex: none;
   width: min(42%, 240px);
@@ -780,7 +704,6 @@ body:has(.dashboard-page-container) {
   border-radius: 999px;
 }
 
-<<<<<<< Updated upstream
 .vs-bar-ref {
   background: rgba(255, 215, 0, 0.25);
 }
@@ -788,10 +711,6 @@ body:has(.dashboard-page-container) {
 .vs-bar-you {
   background: var(--cyan);
 }
-=======
-.vs-bar-ref { background: rgba(255, 215, 0, 0.25); }
-.vs-bar-you { background: var(--cyan); }
->>>>>>> Stashed changes
 
 .vs-bar-legend {
   display: flex;
@@ -808,7 +727,6 @@ body:has(.dashboard-page-container) {
   height: 8px;
   border-radius: 50%;
 }
-<<<<<<< Updated upstream
 
 .vs-dot-you {
   background: var(--cyan);
@@ -818,10 +736,6 @@ body:has(.dashboard-page-container) {
   margin-left: 8px;
   background: rgba(255, 215, 0, 0.5);
 }
-=======
-.vs-dot-you { background: var(--cyan); }
-.vs-dot-ref { margin-left: 8px; background: rgba(255, 215, 0, 0.5); }
->>>>>>> Stashed changes
 
 /* Retroalimentación */
 .vs-chat {
@@ -909,11 +823,7 @@ body:has(.dashboard-page-container) {
   padding: 36px 24px 32px;
 }
 
-<<<<<<< Updated upstream
 .vs-stat+.vs-stat {
-=======
-.vs-stat + .vs-stat {
->>>>>>> Stashed changes
   border-left: 1px solid var(--line);
 }
 
@@ -931,7 +841,6 @@ body:has(.dashboard-page-container) {
   font-size: 0.86rem;
 }
 
-<<<<<<< Updated upstream
 .vs-gold h3 {
   color: var(--gold);
 }
@@ -939,10 +848,6 @@ body:has(.dashboard-page-container) {
 .vs-cyan h3 {
   color: var(--cyan);
 }
-=======
-.vs-gold h3 { color: var(--gold); }
-.vs-cyan h3 { color: var(--cyan); }
->>>>>>> Stashed changes
 
 /* ── Planes ────────────────────────────────────────────────── */
 .vs-pricing-grid {
@@ -1175,13 +1080,9 @@ body:has(.dashboard-page-container) {
     padding-top: 30px;
   }
 
-<<<<<<< Updated upstream
   .vs-feed {
     max-width: 400px;
   }
-=======
-  .vs-feed { max-width: 400px; }
->>>>>>> Stashed changes
 
   .vs-tile-esqueleto,
   .vs-tile-comparacion,
@@ -1194,7 +1095,6 @@ body:has(.dashboard-page-container) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-<<<<<<< Updated upstream
   .vs-stat:nth-child(3) {
     border-left: 0;
   }
@@ -1202,10 +1102,6 @@ body:has(.dashboard-page-container) {
   .vs-stat:nth-child(n + 3) {
     border-top: 1px solid var(--line);
   }
-=======
-  .vs-stat:nth-child(3) { border-left: 0; }
-  .vs-stat:nth-child(n + 3) { border-top: 1px solid var(--line); }
->>>>>>> Stashed changes
 
   .vs-pricing-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -1221,7 +1117,6 @@ body:has(.dashboard-page-container) {
 }
 
 @media (max-width: 860px) {
-<<<<<<< Updated upstream
   .vs-btn-outline {
     display: none;
   }
@@ -1229,10 +1124,6 @@ body:has(.dashboard-page-container) {
   .vs-burger {
     display: flex;
   }
-=======
-  .vs-btn-outline { display: none; }
-  .vs-burger { display: flex; }
->>>>>>> Stashed changes
 
   .vs-menu {
     position: absolute;
@@ -1249,7 +1140,6 @@ body:has(.dashboard-page-container) {
     backdrop-filter: blur(16px);
   }
 
-<<<<<<< Updated upstream
   .vs-menu[data-open='true'] {
     display: flex;
   }
@@ -1298,22 +1188,4 @@ body:has(.dashboard-page-container) {
     border-left: 0;
     border-top: 1px solid var(--line);
   }
-=======
-  .vs-menu[data-open='true'] { display: flex; }
-  .vs-menu a { padding: 10px 14px; border-radius: 10px; }
-  .vs-menu-mobile { display: block; }
-}
-
-@media (max-width: 640px) {
-  .vs-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .vs-stat:nth-child(2) { border-left: 0; }
-  .vs-stat:nth-child(n + 3) { border-top: 1px solid var(--line); }
-  .vs-tile-esqueleto, .vs-tile-tiempo { flex-direction: column; align-items: stretch; }
-  .vs-tile-esqueleto .vs-viz { align-self: center; width: 60%; }
-}
-
-@media (max-width: 420px) {
-  .vs-readout { grid-template-columns: minmax(0, 1fr); }
-  .vs-stat + .vs-stat { border-left: 0; border-top: 1px solid var(--line); }
->>>>>>> Stashed changes
 }

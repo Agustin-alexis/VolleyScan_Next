@@ -3,16 +3,10 @@
 
 import { useEffect, useState } from 'react';
 import { REMATE } from '@/lib/movimientos/remate';
-<<<<<<< Updated upstream
 import { generarVozCoachRep, speakCoachFeedback } from '@/lib/voice/voiceCoach';
 import styles from './RepResultCard.module.css';
 
 const VISIBLE_MS = 18000;
-=======
-import styles from './RepResultCard.module.css';
-
-const VISIBLE_MS = 15000;
->>>>>>> Stashed changes
 const RADIO = 34;
 const CIRCUNFERENCIA = 2 * Math.PI * RADIO;
 
@@ -96,7 +90,6 @@ export default function RepResultCard({ rep, numero, comparacion, onVerTecnica }
                 </div>
 
                 <div>
-<<<<<<< Updated upstream
                     <h3 className={styles.title}>
                         {nombreGesto} #{numero}
                     </h3>
@@ -125,16 +118,6 @@ export default function RepResultCard({ rep, numero, comparacion, onVerTecnica }
                             {signo === 'igual'
                                 ? 'Igual que el anterior'
                                 : `${delta > 0 ? '+' : '−'}${Math.abs(delta)} vs el anterior`}
-=======
-                    <h3 className={styles.title}>Remate {numero}</h3>
-                    <p className={styles.sub}>
-                        Brazo {rep.brazo}
-                        {nivel ? ` · ${nivel}` : ''}
-                    </p>
-                    {signo && (
-                        <span className={styles.delta} data-signo={signo}>
-                            {signo === 'igual' ? 'Igual que el anterior' : `${delta > 0 ? '+' : '−'}${Math.abs(delta)} vs el anterior`}
->>>>>>> Stashed changes
                         </span>
                     )}
                 </div>
@@ -188,15 +171,12 @@ export default function RepResultCard({ rep, numero, comparacion, onVerTecnica }
                 </>
             )}
 
-<<<<<<< Updated upstream
             {!principal && rep.diagnosticoCausaRaiz && (
                 <div className={styles.principal} data-tipo="media">
                     <p className={styles.principalTexto}>{rep.diagnosticoCausaRaiz}</p>
                 </div>
             )}
 
-=======
->>>>>>> Stashed changes
             {comparacion && (comparacion.mejoras.length > 0 || comparacion.retrocesos.length > 0) && (
                 <div className={styles.cambios}>
                     {comparacion.mejoras.length > 0 && (
@@ -212,7 +192,6 @@ export default function RepResultCard({ rep, numero, comparacion, onVerTecnica }
                 </div>
             )}
 
-<<<<<<< Updated upstream
             {(rep.claves || rep.ablacion || rep.videoReplayBase64) && onVerTecnica && (
                 <div className={styles.btnRow}>
                     <button type="button" className={styles.btnFoto} onClick={() => onVerTecnica('fases')}>
@@ -227,12 +206,6 @@ export default function RepResultCard({ rep, numero, comparacion, onVerTecnica }
                         </button>
                     )}
                 </div>
-=======
-            {rep.claves && onVerTecnica && (
-                <button type="button" className={styles.btnFoto} onClick={onVerTecnica}>
-                    Ver mi técnica
-                </button>
->>>>>>> Stashed changes
             )}
         </div>
     );

@@ -19,7 +19,6 @@ const MODEL_URLS = {
 const PANEL_INTERVAL_MS = 100;
 const HISTORIA_PUNTOS = 50; // 5 s de historia para el panel de diagnóstico
 const DEFAULT_LAYERS = { skeleton: true, angles: true, trails: true, diagnostico: false };
-<<<<<<< Updated upstream
 const INITIAL_CALIBRATION = {
     estado: 'IDLE', // 'IDLE' | 'CALIBRANDO' | 'ACTIVO'
     tipo: null,
@@ -33,8 +32,6 @@ const INITIAL_CALIBRATION = {
     anguloBrazoDer: null,
 };
 
-=======
->>>>>>> Stashed changes
 const INITIAL_LIVE = {
     angles: {},
     angulos8: [],
@@ -316,7 +313,6 @@ export function usePoseCamera({ model = 'full', targetFps = 60, standard = REMAT
         onRepRef.current = onRep;
     }, [onRep]);
 
-<<<<<<< Updated upstream
     // Cambiar el nivel o el gesto técnico afecta a las repeticiones siguientes, sin reiniciar la cámara
     useEffect(() => {
         nivelRef.current = nivel;
@@ -328,13 +324,6 @@ export function usePoseCamera({ model = 'full', targetFps = 60, standard = REMAT
         analyzerRef.current.setStandard?.(standard);
     }, [standard]);
 
-=======
-    // Cambiar el nivel afecta a los remates siguientes, sin reiniciar nada
-    useEffect(() => {
-        analyzerRef.current.setNivel(nivel);
-    }, [nivel]);
-
->>>>>>> Stashed changes
     // ── Programación de cuadros ─────────────────────────────
     // requestVideoFrameCallback se dispara una vez por cada cuadro REAL del
     // video, sin repetir ni saltarse. Si el navegador no lo soporta, usamos
@@ -430,7 +419,6 @@ export function usePoseCamera({ model = 'full', targetFps = 60, standard = REMAT
                 ];
             }
 
-<<<<<<< Updated upstream
             const ang8 =
                 bt.angulos8?.length === 8
                     ? bt.angulos8
@@ -450,8 +438,6 @@ export function usePoseCamera({ model = 'full', targetFps = 60, standard = REMAT
                     ? bt.discardNotice
                     : null;
 
-=======
->>>>>>> Stashed changes
             setLive({
                 angles: mergedAngles,
                 angulos8: ang8,
@@ -541,7 +527,6 @@ export function usePoseCamera({ model = 'full', targetFps = 60, standard = REMAT
                         layers: layersRef.current,
                     });
 
-<<<<<<< Updated upstream
                     // Motor de repeticiones: fase en vivo y, al terminar, el gesto calificado.
                     const out = analyzerRef.current.push({ t: t1, pts, worldPts, angles });
                     debug = out.debug;
@@ -552,15 +537,6 @@ export function usePoseCamera({ model = 'full', targetFps = 60, standard = REMAT
                     if (faseEfectiva !== phaseRef.current) {
                         phaseRef.current = faseEfectiva;
                         setPhase(faseEfectiva);
-=======
-                    // Motor de repeticiones: fase en vivo y, al terminar, el remate calificado.
-                    // La fase solo toca React cuando CAMBIA (unas pocas veces por remate).
-                    const out = analyzerRef.current.push({ t: t1, pts, angles });
-                    debug = out.debug;
-                    if (out.phase !== phaseRef.current) {
-                        phaseRef.current = out.phase;
-                        setPhase(out.phase);
->>>>>>> Stashed changes
                     }
                     if (out.rep) {
                         repsRef.current = [...repsRef.current, out.rep];

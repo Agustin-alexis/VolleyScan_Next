@@ -1,4 +1,3 @@
-<<<<<<< Updated upstream
 // ─────────────────────────────────────────────────────────────
 // sesionAnalisis.js — Sincronización de Sesiones de Análisis IA con Django (:8000) y FastAPI (:8001)
 //
@@ -10,23 +9,13 @@
 
 import { api, getToken, getUsuario } from '@/lib/api';
 
-=======
->>>>>>> Stashed changes
 const CLAVE_PENDIENTES = 'volleyscan.analisis.pendientes';
 const CLAVE_HISTORIAL_LOCAL = 'volleyscan.analisis.historial_local';
 const MAX_PENDIENTES = 20;
-<<<<<<< Updated upstream
 const MAX_BYTES_KEEPALIVE = 60000;
 
 const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? 'http://127.0.0.1:8000/api').replace(/\/$/, '');
 const FASTAPI_URL = (process.env.NEXT_PUBLIC_FASTAPI_URL ?? 'http://127.0.0.1:8001').replace(/\/$/, '');
-=======
-// fetch con keepalive solo admite cuerpos de hasta ~64 KB
-const MAX_BYTES_KEEPALIVE = 60000;
-
-// Dirección del backend. En .env.local:  NEXT_PUBLIC_API_URL=http://127.0.0.1:8001/api
-const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? '').replace(/\/$/, '');
->>>>>>> Stashed changes
 
 const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const TECNICAS_DJANGO = new Set(['remate', 'saque', 'recepcion', 'bloqueo', 'pase']);
@@ -39,7 +28,6 @@ export function generarUuidV4() {
     });
 }
 
-<<<<<<< Updated upstream
 export function asegurarUuidV4(valor) {
     const str = String(valor || '').trim().toLowerCase();
     return UUID_REGEX.test(str) ? str : generarUuidV4();
@@ -78,18 +66,6 @@ export function cabecerasAuthJwt(extra = {}) {
         ...extra,
     };
 }
-=======
-// Sesión de login (la guarda panelApi.js al iniciar sesión)
-function leerDeSesion(clave) {
-    try {
-        return sessionStorage.getItem(clave);
-    } catch {
-        return null;
-    }
-}
-const tokenActual = () => leerDeSesion('vs_token');
-const usuarioActual = () => leerDeSesion('vs_id');
->>>>>>> Stashed changes
 
 function leerPendientes() {
     try {
@@ -320,7 +296,6 @@ export function agregarRemate(sesion, rep) {
 }
 
 /**
-<<<<<<< Updated upstream
  * Envía en tiempo real cada salto / gesto evaluado al microservicio FastAPI (:8001) con el token JWT.
  */
 export async function registrarSaltoConJwt(rep, sesionId = 'activa') {
@@ -345,43 +320,14 @@ export async function registrarSaltoConJwt(rep, sesionId = 'activa') {
         angulos_cinematicos: ang8,
         creado_en: new Date().toISOString(),
     };
-=======
- * @returns 'enviada' | 'rechazada' | 'error'
- *   enviada   → el servidor la guardó (o ya la tenía)
- *   rechazada → el servidor dijo que la sesión es inválida (400) o que su UUID es de otro
- *               usuario (409): reintentar no sirve
- *   error     → sin red / servidor caído / sesión vencida (401): se reintenta luego
- */
-async function enviar(sesion) {
-    const token = tokenActual();
-    if (!token || !API_URL) return 'error'; // sin sesión iniciada: se reintenta luego
-
-    // "propietario" es solo de uso local (cola de pendientes); no se envía al servidor
-    // eslint-disable-next-line no-unused-vars
-    const { propietario, ...datos } = sesion;
-    const cuerpo = JSON.stringify(datos);
->>>>>>> Stashed changes
 
     try {
         const res = await fetch(`${FASTAPI_URL}/api/entrenamiento/${encodeURIComponent(sesionId)}/salto`, {
             method: 'POST',
-<<<<<<< Updated upstream
             headers: cabecerasAuthJwt(),
             body: JSON.stringify(payloadSalto),
         });
         if (res.ok) return await res.json();
-=======
-            headers: {
-                'Content-Type': 'application/json',
-                Authorization: `Bearer ${token}`,
-            },
-            keepalive: cuerpo.length < MAX_BYTES_KEEPALIVE,
-            body: cuerpo,
-        });
-        if (res.ok) return 'enviada';
-        if (res.status === 400 || res.status === 409) return 'rechazada';
-        return 'error';
->>>>>>> Stashed changes
     } catch {
         /* Fallback silencioso si FastAPI :8001 no está activo */
     }
@@ -598,19 +544,10 @@ export async function cerrarYEnviar(sesion) {
     if (resultado === 'enviada') return { estado: 'enviada', remates };
     if (resultado === 'rechazada') return { estado: 'rechazada', remates };
 
-<<<<<<< Updated upstream
-=======
-    // Queda pendiente, marcada con su dueño: otra persona que inicie sesión en este
-    // mismo navegador no debe enviarla con su cuenta.
->>>>>>> Stashed changes
     guardarPendientes([...leerPendientes(), { ...cerrada, propietario: usuarioActual() }]);
     return { estado: 'pendiente', remates };
 }
 
-<<<<<<< Updated upstream
-=======
-/** Reintenta las sesiones pendientes de ESTE usuario. Devuelve cuántas le quedan. */
->>>>>>> Stashed changes
 export async function reenviarPendientes() {
     const actual = usuarioActual();
     const pendientes = leerPendientes();
@@ -619,32 +556,17 @@ export async function reenviarPendientes() {
     const quedan = [];
     for (const sesion of pendientes) {
         if (sesion.propietario !== actual) {
-<<<<<<< Updated upstream
             quedan.push(sesion);
             continue;
         }
         const resultado = await enviarSesionADjango(sesion);
-=======
-            quedan.push(sesion); // de otro usuario (o sin dueño): no se toca
-            continue;
-        }
-        const resultado = await enviar(sesion);
->>>>>>> Stashed changes
         if (resultado === 'error') quedan.push(sesion);
     }
     guardarPendientes(quedan);
     return contarPendientes();
 }
 
-<<<<<<< Updated upstream
 export const contarPendientes = () => {
     const actual = usuarioActual();
     return actual ? leerPendientes().filter((s) => s.propietario === actual).length : 0;
 };
-=======
-/** Cuántas sesiones pendientes tiene el usuario actual. */
-export const contarPendientes = () => {
-    const actual = usuarioActual();
-    return actual ? leerPendientes().filter((s) => s.propietario === actual).length : 0;
-};
->>>>>>> Stashed changes

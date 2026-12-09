@@ -1,6 +1,5 @@
 // Cliente del backend Django (login, registro y panel del entrenador).
 // El chat con la IA (FastAPI) sigue en api.js.
-<<<<<<< Updated upstream
 //
 // IMPORTANTE: la sesión se guarda en localStorage con las MISMAS claves que usa
 // @/lib/api (vs_token y vs_usuario). Antes se guardaba en sessionStorage y el
@@ -8,12 +7,6 @@
 import { guardarSesion, getToken, cerrarSesion as cerrarSesionBase } from '@/lib/api'
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://127.0.0.1:8000/api'
-=======
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://127.0.0.1:8001/api'
-
-const CLAVE_TOKEN = 'vs_token'
-const CLAVES_SESION = [CLAVE_TOKEN, 'vs_rol', 'vs_nombre']
->>>>>>> Stashed changes
 
 export class ErrorApi extends Error {
     constructor(mensaje, estado, datos) {
