@@ -14,7 +14,7 @@ export async function enviarMensaje(mensaje) {
         },
         body: JSON.stringify({
             mensaje,
-            usuario_id: usuario?.id ?? null,
+            ...(usuario?.id != null ? { usuario_id: String(usuario.id) } : {}),
         }),
     });
 
