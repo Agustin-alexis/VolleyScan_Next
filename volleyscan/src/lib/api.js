@@ -80,7 +80,8 @@ const ORIGEN = new URL(API).origin;
 
 export function urlFoto(ruta) {
     if (!ruta) return null;
-    return /^https?:\/\//.test(ruta) ? ruta : `${ORIGEN}${ruta}`;
+    if (/^(https?:\/\/|data:image\/)/i.test(ruta)) return ruta;
+    return `${ORIGEN}${ruta.startsWith("/") ? ruta : `/${ruta}`}`;
 }
 
 export function actualizarUsuario(parcial) {

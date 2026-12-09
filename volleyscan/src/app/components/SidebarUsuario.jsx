@@ -64,6 +64,8 @@ export default function SidebarUsuario() {
     const router = useRouter();
     const [open, setOpen] = useState(false);
     const [usuario, setUsuario] = useState(null)
+    const [fotoError, setFotoError] = useState(false);
+    const srcFoto = urlFoto(usuario?.foto_url);
 
     // Para que la página de Notificaciones avise cuando marca o borra
     useEffect(() => {
@@ -161,10 +163,18 @@ export default function SidebarUsuario() {
                 </nav>
 
                 <div className="sb-footer">
-                    <div className="sb-avatar">{usuario?.foto_url
-                        ? <img src={urlFoto(usuario.foto_url)} alt=""
-                            style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }} />
-                        : iniciales}</div>
+                    <div className="sb-avatar">
+                        {srcFoto && !fotoError ? (
+                            <img
+                                src={srcFoto}
+                                alt={nombreCompleto}
+                                onError={() => setFotoError(true)}
+                                style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }}
+                            />
+                        ) : (
+                            iniciales
+                        )}
+                    </div>
                     <div className="sb-foot-info">
                         <div className="sb-foot-name">{nombreCompleto}</div>
                         <div className="sb-foot-role">{usuario?.rol || 'atleta'}</div>
