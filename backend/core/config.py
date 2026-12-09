@@ -24,9 +24,12 @@ SERVER_PORT: int = int(os.getenv("SERVER_PORT", "8001"))
 DEBUG: bool = os.getenv("DEBUG", "true").lower() in ("true", "1", "t")
 
 # Configuración CORS (Integración estricta con Next.js en Puerto 3000)
+_extra_origins = [o.strip() for o in os.getenv("CORS_ORIGINS", "").split(",") if o.strip()]
 CORS_ORIGINS: List[str] = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
+    "https://volley-scan-next.vercel.app",
+    *_extra_origins,
 ]
 CORS_ALLOW_CREDENTIALS: bool = True
 CORS_ALLOW_METHODS: List[str] = ["*"]
