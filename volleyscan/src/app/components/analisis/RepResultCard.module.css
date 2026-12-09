@@ -330,6 +330,7 @@
     color: #fdba74;
 }
 
+<<<<<<< Updated upstream
 /* ── Botones de las 4 Fases y Replay 3D ───────────────────── */
 .metaBadges {
     display: flex;
@@ -396,12 +397,29 @@
     border: 1px solid rgba(59, 130, 246, 0.5);
     background: rgba(59, 130, 246, 0.14);
     color: var(--blue-lite);
+=======
+/* ── Botón de la foto del contacto ─────────────────────────── */
+.btnFoto {
+    width: 100%;
+    margin-top: 14px;
+    padding: 10px 14px;
+    border: 1px solid rgba(59, 130, 246, 0.5);
+    border-radius: 12px;
+    background: rgba(59, 130, 246, 0.14);
+    color: var(--blue-lite);
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+>>>>>>> Stashed changes
 }
 
 .btnFoto:hover {
     background: rgba(59, 130, 246, 0.26);
 }
 
+<<<<<<< Updated upstream
 .btn3d {
     border: 1px solid rgba(34, 211, 238, 0.5);
     background: rgba(6, 182, 212, 0.16);
@@ -414,6 +432,9 @@
 
 .btnFoto:focus-visible,
 .btn3d:focus-visible {
+=======
+.btnFoto:focus-visible {
+>>>>>>> Stashed changes
     outline: 3px solid var(--blue-lite);
     outline-offset: 2px;
 }

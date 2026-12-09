@@ -1,6 +1,10 @@
+<<<<<<< Updated upstream
 import { getToken, getUsuario } from '@/lib/api';
 
 const API_URL = process.env.NEXT_PUBLIC_CHAT_API_URL ?? "http://127.0.0.1:8010";
+=======
+const API_URL = "http://127.0.0.1:8010";
+>>>>>>> Stashed changes
 
 export async function enviarMensaje(mensaje) {
     const token = getToken();

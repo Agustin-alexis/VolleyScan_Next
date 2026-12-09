@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+<<<<<<< Updated upstream
 import { useRouter, useSearchParams } from 'next/navigation';
 import { FaArrowLeft, FaCheck, FaDumbbell } from 'react-icons/fa6';
 import { api } from '@/lib/api';
@@ -43,6 +44,59 @@ export default function GestureAnalyzer() {
     const searchParams = useSearchParams();
     const chartCanvasRef = useRef(null);
     const prefillAplicadoRef = useRef('');
+=======
+import { usePoseCamera } from '@/hooks/usePoseCamera';
+import {compararConAnterior, resumirSesion} from '@/lib/engine/session';
+import {
+    agregarRemate,
+    cerrarYEnviar,
+    crearSesion,
+    reenviarPendientes,
+} from '@/lib/historial/sesionAnalisis';
+import { ANGLES, ANGLE_ROWS, TRUNK } from '@/lib/pose/geometry';
+import { REMATE } from '@/lib/movimientos/remate';
+import AngleGauge from './AngleGauge';
+import DiagnosticoPanel from './DiagnosticoPanel';
+import styles from './GestureAnalyzer.module.css';
+import RepResultCard from './RepResultCard';
+import TecnicaFoto from './TecnicaFoto';
+
+const STATUS_TEXT = {
+    idle: 'Cámara apagada',
+    loading: 'Cargando el modelo de IA',
+    running: 'Análisis en vivo',
+    error: 'No se pudo iniciar el análisis',
+};
+
+const PHASE_LABEL = Object.fromEntries(REMATE.fases.map((f) => [f.id, f.nombre]));
+
+const LAYER_OPTIONS = [
+    { key: 'skeleton', label: 'Esqueleto' },
+    { key: 'angles', label: 'Ángulos' },
+    { key: 'trails', label: 'Trayectoria' },
+    { key: 'diagnostico', label: 'Diagnóstico' },
+];
+
+const TIPS = [
+    'Cámara fija, de lado o en diagonal',
+    'Cuerpo completo dentro del marco',
+    'A 3 o 4 metros, con luz de frente',
+];
+
+const MENSAJE_GUARDADO = {
+    guardando: 'Guardando la sesión en tu historial…',
+    enviada: 'Sesión guardada en tu historial.',
+    pendiente: 'Sesión guardada en este dispositivo. Se enviará a tu historial cuando haya conexión.',
+    rechazada: 'No se pudo guardar la sesión: los datos no son válidos.',
+};
+
+// `nivel` ajusta cuánta desviación se perdona: principiante, intermedio, avanzado o profesional
+export default function GestureAnalyzer({ nivel = 'intermedio' }) {
+    const [verTecnica, setVerTecnica] = useState(false);
+    // Sesión de práctica en curso: vive en un ref para no re-renderizar en cada remate
+    const sesionRef = useRef(null);
+    const [guardado, setGuardado] = useState(null);
+>>>>>>> Stashed changes
 
     const rutinaIdParam = searchParams.get('rutinaId') || '';
     const modoParam = (searchParams.get('modo') || '').toLowerCase();
@@ -50,8 +104,28 @@ export default function GestureAnalyzer() {
     const ejIdParam = searchParams.get('ejId') || '';
     const esModoGuiado = Boolean(rutinaIdParam && (modoParam === 'guiado' || modoParam === 'guided'));
 
+<<<<<<< Updated upstream
     const [rutinaCargada, setRutinaCargada] = useState(null);
     const [volviendoRutina, setVolviendoRutina] = useState(false);
+=======
+    const {
+        videoRef,
+        canvasRef,
+        status,
+        error,
+        live,
+        camera,
+        layers,
+        mirrored,
+        phase,
+        reps,
+        start,
+        stop,
+        switchCamera,
+        toggleLayer,
+        resetRanges,
+    } = usePoseCamera({ model: 'full', targetFps: 60, nivel, onRep: alTerminarRemate });
+>>>>>>> Stashed changes
 
     // Estado del Modo Guiado
     const [ejerciciosPlan, setEjerciciosPlan] = useState([]);
@@ -484,6 +558,18 @@ export default function GestureAnalyzer() {
         }
     };
 
+    // Compara el último remate válido con el válido anterior
+    const comparacion = useMemo(() => {
+        const validas = reps.filter((r) => r.valida);
+        if (validas.length < 2 || validas[validas.length - 1] !== lastRep) return null;
+        return compararConAnterior(lastRep, validas[validas.length - 2]);
+    }, [reps, lastRep]);
+
+    // La foto de un remate se cierra sola cuando llega otro
+    useEffect(() => {
+        setVerTecnica(false);
+    }, [reps.length]);
+
     return (
         <div className="vs-original-root w-full max-w-none">
             <div className="vs-container w-full max-w-none px-4 md:px-5 py-4 pb-10 space-y-5">
@@ -534,6 +620,7 @@ export default function GestureAnalyzer() {
                                         )}
                                     </div>
 
+<<<<<<< Updated upstream
                                     <p className="text-sm sm:text-base font-semibold text-white leading-snug">
                                         Entrenando Rutina:{' '}
                                         <span className="text-[#33e4fa]">
@@ -545,6 +632,107 @@ export default function GestureAnalyzer() {
                                                 `Practicar ${gestoParam || 'técnica con cámara'}`}
                                         </span>
                                     </p>
+=======
+                            <div className={styles.banner} data-state={framing.status}>
+                                {framing.hint}
+                            </div>
+
+                            <RepResultCard
+                                rep={lastRep}
+                                numero={reps.length}
+                                comparacion={comparacion}
+                                onVerTecnica={() => setVerTecnica(true)}
+                            />
+
+                            {layers.diagnostico && (
+                                <DiagnosticoPanel
+                                    live={live}
+                                    phase={phase}
+                                    fasesNombre={PHASE_LABEL}
+                                    rep={lastRep}
+                                    onClose={() => toggleLayer('diagnostico')}
+                                />
+                            )}
+
+                            {verTecnica && lastRep?.valida && (
+                                <TecnicaFoto
+                                    rep={lastRep}
+                                    numero={reps.length}
+                                    mirrored={mirrored}
+                                    onClose={() => setVerTecnica(false)}
+                                />
+                            )}
+                        </>
+                    )}
+
+                    {!running && (
+                        <div className={styles.overlay}>
+                            <div className={styles.overlayCopy}>
+                                {status === 'error' ? (
+                                    <>
+                                        <h2 className={styles.overlayTitle}>No pudimos iniciar el análisis</h2>
+                                        <p className={styles.overlayText}>{error}</p>
+                                    </>
+                                ) : (
+                                    <>
+                                        <h2 className={styles.overlayTitle}>
+                                            {loading ? 'Preparando la IA…' : 'Activa la cámara y colócate en el marco'}
+                                        </h2>
+                                        <ul className={styles.tips}>
+                                            {TIPS.map((tip) => (
+                                                <li key={tip}>{tip}</li>
+                                            ))}
+                                        </ul>
+                                        <p className={styles.overlayNote}>
+                                            El video se procesa en tu dispositivo y no se sube a ningún servidor.
+                                        </p>
+                                    </>
+                                )}
+                            </div>
+
+                            <svg className={styles.guide} viewBox="0 0 120 160" aria-hidden="true">
+                                <rect x="6" y="6" width="108" height="148" rx="12" className={styles.guideFrame} />
+                                <g className={styles.guideBody}>
+                                    <line x1="60" y1="44" x2="60" y2="92" />
+                                    <line x1="60" y1="56" x2="38" y2="78" />
+                                    <line x1="60" y1="56" x2="82" y2="78" />
+                                    <line x1="60" y1="92" x2="45" y2="136" />
+                                    <line x1="60" y1="92" x2="75" y2="136" />
+                                </g>
+                                <circle cx="60" cy="33" r="10" className={styles.guideHead} />
+                            </svg>
+                        </div>
+                    )}
+                </div>
+
+                {/* ── Panel de medición ─────────────────────────── */}
+                <aside className={styles.panel} aria-label="Medición en vivo">
+                    <div className={styles.panelHead}>
+                        <h2 className={styles.panelTitle}>Medición en vivo</h2>
+                        <p className={styles.panelNote}>Ángulos en 3D, en tiempo real.</p>
+                    </div>
+
+                    <div className={styles.rows}>
+                        {ANGLE_ROWS.map((row) => {
+                            const pair = ANGLES.filter((def) => def.joint === row.id);
+                            const right = pair.find((def) => def.side === 'D');
+                            const left = pair.find((def) => def.side === 'I');
+                            // Con el efecto espejo, tu lado derecho se ve a la derecha de la pantalla
+                            const ordered = mirrored ? [left, right] : [right, left];
+
+                            return (
+                                <div key={row.id} className={styles.row} role="group" aria-label={row.label}>
+                                    <h3 className={styles.rowTitle}>{row.label}</h3>
+                                    {ordered.map((def) => (
+                                        <AngleGauge
+                                            key={def.id}
+                                            label={def.label}
+                                            side={def.side === 'D' ? 'Der' : 'Izq'}
+                                            value={live.angles[def.id]}
+                                            range={live.ranges[def.id]}
+                                        />
+                                    ))}
+>>>>>>> Stashed changes
                                 </div>
                             </div>
 
