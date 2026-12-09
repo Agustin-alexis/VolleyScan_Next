@@ -17,7 +17,7 @@ export const metadata = {
   description:
     'Plataforma de análisis biomecánico, detección de postura y seguimiento de rendimiento para jugadores y entrenadores de voleibol.',
   verification: {
-    google: '0U-3F1FfaFfRzix...COMPLETA_AQUI_EL_CODIGO_COPIADO',
+    google: '<meta name="google-site-verification" content="0U-3F1FfaFfRzixn8uVvuHfEI3M4QWzUNQJnJ89Rgtc" />',
   },
 };
 
