@@ -1,0 +1,38 @@
+.gen-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 16px;
+  align-items: start;
+}
+
+.gen-main,
+.gen-side {
+  min-width: 0;
+  width: 100%;
+}
+
+.gen-side-label {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.gen-side-select {
+  width: 100% !important;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin-bottom: 14px;
+}
+
+.gen-logout-btn {
+  width: 100%;
+  margin-top: 16px;
+  justify-content: center;
+}
+
+@media (max-width: 1200px) {
+  .gen-grid {
+    grid-template-columns: 1fr;
+  }
+}
