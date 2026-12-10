@@ -6,7 +6,8 @@ import Image from "next/image";
 import Logo from "@/app/public/img/Logo.VS.jpg";
 import "./solicitar-cuenta.css";
 
-const API = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000/api";
+// Línea 9:
+const API = (process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000/api").replace(/\/+$/, "");
 const CAMPOS = ["nombre", "apellido", "email", "club", "mensaje"];
 
 function extraerErroresCampos(datos) {
@@ -96,7 +97,7 @@ export default function SolicitarCuentaPage() {
                     setErrores(porCampo);
                     setErrorGeneral("Revisa los campos marcados en el formulario.");
                 } else {
-                    setErrorGeneral(datos?.detail || "No se pudo enviar la solicitud. Inténtalo de nuevo.");
+                    setErrorGeneral(datos?.detail || `No se pudo enviar la solicitud (HTTP ${res.status}).`);
                 }
                 return;
             }
