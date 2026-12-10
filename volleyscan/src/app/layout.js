@@ -12,15 +12,17 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  metadataBase: new URL('https://volley-scan-next.vercel.app'),
   title: 'VolleyScan AI | Análisis técnico de voleibol con IA',
   description:
     'Plataforma de análisis biomecánico, detección de postura y seguimiento de rendimiento para jugadores y entrenadores de voleibol.',
+  icons: {
+    icon: '/icon.jpg',
+    apple: '/icon.jpg',
+  },
   verification: {
     google: '0U-3F1FfaFfRzixn8uVvuHfEI3M4QWzUNQJnJ89Rgtc',
   },
 };
-
 export default function RootLayout({ children }) {
   return (
     <html
